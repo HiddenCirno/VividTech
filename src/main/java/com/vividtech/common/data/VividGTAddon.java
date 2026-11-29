@@ -367,6 +367,47 @@ public class VividGTAddon implements IGTAddon {
                 .duration(200)
                 .save(provider);
 
+        type.recipeBuilder("vividtech_matter_reshaping_potassium_iodide")
+                .circuitMeta(6)
+                .inputItems(TagPrefix.dust, GTMaterials.Potassium, 1)
+                .inputItems(TagPrefix.dust, GTMaterials.Iodine, 1)
+                .outputItems(TagPrefix.dust, GTMaterials.PotassiumIodide, 1)
+                .EUt(GTValues.VA[GTValues.EV])
+                .duration(200)
+                .save(provider);
+
+        type.recipeBuilder("vividtech_matter_reshaping_paracetamol")
+                .circuitMeta(8)
+                .inputItems(TagPrefix.dust, GTMaterials.Carbon, 16)
+                .inputFluids(GTMaterials.Hydrogen.getFluid(9000))
+                .inputFluids(GTMaterials.Nitrogen.getFluid(1000))
+                .inputFluids(GTMaterials.Oxygen.getFluid(2000))
+                .outputItems(TagPrefix.dust, GTMaterials.Paracetamol, 2)
+                .EUt(GTValues.VA[GTValues.EV])
+                .duration(200)
+                .save(provider);
+
+        type.recipeBuilder("vividtech_matter_reshaping_prussian_blue")
+                .circuitMeta(7)
+                .inputItems(TagPrefix.dust, GTMaterials.Iron, 7)
+                .inputItems(TagPrefix.dust, GTMaterials.Carbon, 18)
+                .inputFluids(GTMaterials.Nitrogen.getFluid(9000))
+                .outputItems(TagPrefix.dust, GTMaterials.PrussianBlue, 1)
+                .EUt(GTValues.VA[GTValues.EV])
+                .duration(200)
+                .save(provider);
+
+        type.recipeBuilder("vividtech_matter_reshaping_dtpa")
+                .circuitMeta(9)
+                .inputItems(TagPrefix.dust, GTMaterials.Carbon, 28)
+                .inputFluids(GTMaterials.Hydrogen.getFluid(23000))
+                .inputFluids(GTMaterials.Nitrogen.getFluid(3000))
+                .inputFluids(GTMaterials.Oxygen.getFluid(10000))
+                .outputItems(TagPrefix.dust, GTMaterials.DiethylenetriaminepentaaceticAcid, 2)
+                .EUt(GTValues.VA[GTValues.EV])
+                .duration(200)
+                .save(provider);
+
         type.recipeBuilder("vividtech_matter_reshaping_scheelite")
                 .inputItems(TagPrefix.dust, GTMaterials.Scheelite, 1)
                 .outputItems(TagPrefix.dust, GTMaterials.Calcium, 1)
