@@ -692,6 +692,13 @@ public class VividGTAddon implements IGTAddon {
                 .EUt(GTValues.VA[GTValues.EV])
                 .duration(200)
                 .save(provider);
+
+        type.recipeBuilder("vividtech_matter_reshaping_agar")
+                .inputItems(TagPrefix.dust, GTMaterials.Meat, 1)
+                .outputItems(TagPrefix.dust, GTMaterials.Agar, 1)
+                .EUt(GTValues.VA[GTValues.EV])
+                .duration(200)
+                .save(provider);
     }
 
     private static void addPrimitiveMagicEnergyRecipes(Consumer<FinishedRecipe> provider) {
