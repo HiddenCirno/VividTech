@@ -32,6 +32,7 @@ import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.SpawnEggItem;
 import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.item.enchantment.EnchantmentHelper;
 import net.minecraft.world.item.enchantment.Enchantments;
@@ -44,18 +45,23 @@ import org.jetbrains.annotations.Nullable;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.LinkedHashMap;
+import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 
 /**
  * 进阶工业屠宰场。
  *
- * <p>兼容范围刻意收窄：只处理原版生物，只读取武器上的附魔，不读取名称、耐久、词缀或其他 NBT；
- * 战利品只走原版战利品表，不触发 {@code LivingDropsEvent}，也不经过 Forge 全局战利品修改器。</p>
+ * <p>基础模式只处理配置/回退表中的原版生物，只读取武器上的附魔，不读取名称、耐久、词缀或其他 NBT；
+ * 战利品只走战利品表，不触发 {@code LivingDropsEvent}，也不经过 Forge 全局战利品修改器。</p>
  *
  * <p>服务端启动时由 {@link AdvancedSlaughterhouseExpectationCache} 预计算全部原版怪物的
  * Looting × Fire 基础表；机器运行时只做 O(1) 查表，再叠加捕捉、清道夫、知识的精确公式。
  * 并行只乘期望值，不按并行数重复模拟。</p>
+ *
+ * <p>输入总线中的刷怪蛋不会被消耗；对应生物会在第一次出现时懒加载进全局期望表，
+ * 然后加入每次随机抽取 8 只的候选池。刷怪蛋是附加入口，不改变原有预计算范围和随机池。</p>
  */
 public class AdvancedSlaughterhouseMachine extends WorkableElectricMultiblockMachine {
 
@@ -87,6 +93,10 @@ public class AdvancedSlaughterhouseMachine extends WorkableElectricMultiblockMac
 
     @Override
     public boolean beforeWorking(@NotNull GTRecipe recipe) {
+        // 输入总线第一次出现刷怪蛋时就登记到全局期望表，不等到产出的那一刻。
+        if (getLevel() instanceof ServerLevel level) {
+            collectSpawnEggMobIds(level);
+        }
         ItemStack weapon = findWeapon();
         if (weapon.isEmpty()) {
             activeWeapon = ItemStack.EMPTY;
@@ -108,11 +118,46 @@ public class AdvancedSlaughterhouseMachine extends WorkableElectricMultiblockMac
         if (weapon.isEmpty() || !(getLevel() instanceof ServerLevel level) || !isFormed()) {
             return;
         }
-        String[] mobList = selectMobList();
+        String[] mobList = selectMobList(level);
         if (mobList.length == 0) {
             return;
         }
         outputExpectedResults(level, DropEnchantments.of(weapon), mobList, parallel);
+    }
+
+    /**
+     * 收集输入总线中的刷怪蛋，并把对应生物登记到全局期望表。
+     *
+     * <p>刷怪蛋只读取、不消耗。第一次遇到某个生物时由
+     * {@link AdvancedSlaughterhouseExpectationCache#register(ServerLevel, String)}
+     * 懒计算该生物的战利品表；不会在服务端加载时枚举全量生物。</p>
+     */
+    private List<String> collectSpawnEggMobIds(ServerLevel level) {
+        Set<String> ids = new LinkedHashSet<>();
+        for (IO io : List.of(IO.IN, IO.BOTH)) {
+            List<IRecipeHandler<?>> handlers = getCapabilitiesProxy().get(io, ItemRecipeCapability.CAP);
+            if (handlers == null) continue;
+            for (IRecipeHandler<?> handler : handlers) {
+                for (Object content : handler.getContents()) {
+                    if (!(content instanceof ItemStack stack) || stack.isEmpty()
+                            || !(stack.getItem() instanceof SpawnEggItem spawnEgg)) {
+                        continue;
+                    }
+                    EntityType<?> type = spawnEgg.getType(stack.getTag());
+                    if (type == null) {
+                        continue;
+                    }
+                    ResourceLocation id = EntityType.getKey(type);
+                    if (id == null) {
+                        continue;
+                    }
+                    if (AdvancedSlaughterhouseExpectationCache.register(level, id.toString())) {
+                        ids.add(id.toString());
+                    }
+                }
+            }
+        }
+        return new ArrayList<>(ids);
     }
 
     /**
@@ -285,16 +330,34 @@ public class AdvancedSlaughterhouseMachine extends WorkableElectricMultiblockMac
         return level <= 0 ? 0.0D : Math.min(1.0D, level / 250.0D);
     }
 
-    /** 只保留 minecraft 命名空间的生物；配置里即使写了模组生物也会被丢弃。 */
-    private String[] selectMobList() {
+    /** 配置表仍只保留 minecraft 命名空间；刷怪蛋生物另外追加，允许模组命名空间。 */
+    private String[] selectMobList(ServerLevel level) {
         boolean passive = MachineIO.notConsumableCircuit(this, 1);
         String[] configured = passive ? configuredList(true) : configuredList(false);
         String[] filtered = filterVanillaMobs(configured);
+
+        List<String> pool = new ArrayList<>();
         if (filtered.length > 0) {
-            return filtered;
+            pool.addAll(List.of(filtered));
+        } else {
+            pool.addAll(List.of(passive ? AdvancedSlaughterhouseExpectationCache.FALLBACK_PASSIVE
+                    : AdvancedSlaughterhouseExpectationCache.FALLBACK_HOSTILE));
         }
-        return passive ? AdvancedSlaughterhouseExpectationCache.FALLBACK_PASSIVE
-                : AdvancedSlaughterhouseExpectationCache.FALLBACK_HOSTILE;
+
+        // 刷怪蛋生物只追加到候选池；按完整 ID 去重，避免和配置/回退里的同名生物重复加权。
+        Set<String> normalized = new LinkedHashSet<>();
+        for (String name : pool) {
+            ResourceLocation id = ResourceLocation.tryParse(name.contains(":") ? name : "minecraft:" + name);
+            if (id != null) {
+                normalized.add(id.toString());
+            }
+        }
+        for (String eggMob : collectSpawnEggMobIds(level)) {
+            if (normalized.add(eggMob)) {
+                pool.add(eggMob);
+            }
+        }
+        return pool.toArray(String[]::new);
     }
 
     private static String[] filterVanillaMobs(@Nullable String[] source) {

@@ -650,6 +650,48 @@ public class VividGTAddon implements IGTAddon {
                 .EUt(GTValues.VA[GTValues.EV])
                 .duration(200)
                 .save(provider);
+
+        type.recipeBuilder("vividtech_matter_reshaping_fluoroantimonic_acid")
+                .inputItems(TagPrefix.dust, GTMaterials.Antimony, 2)
+                .inputFluids(GTMaterials.Hydrogen.getFluid(2000))
+                .inputFluids(GTMaterials.Fluorine.getFluid(7000))
+                .outputFluids(GTMaterials.FluoroantimonicAcid.getFluid(2000))
+                .EUt(GTValues.VA[GTValues.EV])
+                .duration(200)
+                .save(provider);
+
+        type.recipeBuilder("vividtech_matter_reshaping_radon_naquadria_octafluoride")
+                .circuitMeta(1)
+                .inputItems(TagPrefix.dust, GTMaterials.NaquadahEnriched, 6)
+                .inputFluids(GTMaterials.FluoroantimonicAcid.getFluid(1000))
+                .inputFluids(GTMaterials.Fluorine.getFluid(32000))
+                .inputFluids(GTMaterials.Radon.getFluid(4000))
+                .outputFluids(GTLMaterials.RadonNaquadriaOctafluoride.getFluid(4000))
+                .outputFluids(GTMaterials.NaquadriaSolution.getFluid(4000))
+                .EUt(GTValues.VA[GTValues.EV])
+                .duration(200)
+                .save(provider);
+
+        type.recipeBuilder("vividtech_matter_reshaping_acidic_naquadria_caesiumfluoride")
+                .inputFluids(GTLMaterials.RadonNaquadriaOctafluoride.getFluid(2000))
+                .inputItems(TagPrefix.dust, GTMaterials.Caesium, 2)
+                .inputFluids(GTMaterials.SulfuricAcid.getFluid(4000))
+                .outputFluids(GTLMaterials.AcidicNaquadriaCaesiumfluoride.getFluid(6000))
+                .outputFluids(GTMaterials.Hydrogen.getFluid(8000))
+                .outputFluids(GTMaterials.Fluorine.getFluid(5000))
+                .outputFluids(GTMaterials.Radon.getFluid(2000))
+                .EUt(GTValues.VA[GTValues.EV])
+                .duration(200)
+                .save(provider);
+
+        type.recipeBuilder("vividtech_matter_reshaping_naquadria")
+                .inputItems(TagPrefix.dust, GTMaterials.NaquadriaSulfate, 1)
+                .inputFluids(GTMaterials.Hydrogen.getFluid(2000))
+                .outputItems(TagPrefix.dust, GTMaterials.Naquadria, 1)
+                .outputFluids(GTMaterials.SulfuricAcid.getFluid(1000))
+                .EUt(GTValues.VA[GTValues.EV])
+                .duration(200)
+                .save(provider);
     }
 
     private static void addPrimitiveMagicEnergyRecipes(Consumer<FinishedRecipe> provider) {

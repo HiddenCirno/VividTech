@@ -78,7 +78,7 @@ public class VividRecipeTypes {
     public static final GTRecipeType MATTER_RESHAPING_RECIPES = GTRecipeTypes.register("matter_reshaping",
             GTRecipeTypes.MULTIBLOCK)
             .setEUIO(IO.IN)
-            .setMaxIOSize(9, 9, 4, 2)
+            .setMaxIOSize(9, 9, 6, 6)
             .setIconSupplier(VividRecipeTypes::matterReshapingIcon)
             .setProgressBar(GuiTextures.PROGRESS_BAR_ARROW, LEFT_TO_RIGHT)
             .setSound(GTSoundEntries.CHEMICAL);

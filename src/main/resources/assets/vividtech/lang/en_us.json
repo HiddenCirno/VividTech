@@ -672,6 +672,7 @@
   "vividtech.machine.advanced_slaughterhouse.tooltip.6": "§7Circuit 1: §aneutral or friendly mobs§7; Circuit 2: §chostile mobs",
   "vividtech.machine.advanced_slaughterhouse.tooltip.7": "§7XP from killed mobs is converted to §aliquid experience§7 and output to available output slots",
   "vividtech.machine.advanced_slaughterhouse.tooltip.8": "§7The weapon in the input bus does not lose durability; its enchantments affect drops",
+  "vividtech.machine.advanced_slaughterhouse.tooltip.9": "§7Put §espawn eggs§7 in the input bus to add their mobs to the random candidate pool; eggs are not consumed",
   "vividtech.machine.advanced_slaughterhouse.waiting_weapon": "Weapon required",
   "vividtech.machine.advanced_slaughterhouse.status.no_weapon": "§7Weapon: §cnone",
   "vividtech.machine.advanced_slaughterhouse.status.weapon": "§7Weapon: §f%s",

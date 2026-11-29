@@ -672,6 +672,7 @@
   "vividtech.machine.advanced_slaughterhouse.tooltip.6": "§7选择1号电路表示§a中立或友善生物§7，选择2号电路表示§c敌对生物",
   "vividtech.machine.advanced_slaughterhouse.tooltip.7": "§7杀死生物的经验会转化为§a液态经验§7并输出到可用的输出槽位",
   "vividtech.machine.advanced_slaughterhouse.tooltip.8": "§7输入总线中的武器不会损失耐久，其附魔会影响产出",
+  "vividtech.machine.advanced_slaughterhouse.tooltip.9": "§7在输入总线放入§e刷怪蛋§7，其生物会加入随机候选池；刷怪蛋不会被消耗",
   "vividtech.machine.advanced_slaughterhouse.waiting_weapon": "需要武器",
   "vividtech.machine.advanced_slaughterhouse.status.no_weapon": "§7武器：§c无",
   "vividtech.machine.advanced_slaughterhouse.status.weapon": "§7武器：§f%s",

@@ -941,7 +941,7 @@ public class VividMachines {
     }
 
     private static Component[] advancedSlaughterhouseTooltips() {
-        Component[] tooltips = new Component[9];
+        Component[] tooltips = new Component[10];
         for (int i = 0; i < tooltips.length; i++) {
             tooltips[i] = Component.translatable("vividtech.machine.advanced_slaughterhouse.tooltip." + i);
         }

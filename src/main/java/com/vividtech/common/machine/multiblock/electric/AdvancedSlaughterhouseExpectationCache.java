@@ -51,6 +51,9 @@ import java.util.Set;
  * <p>每只原版怪物按 Looting 0..ApotheosisMax × Fire on/off 预计算基础战利品表，
  * 不包含 Capturing / Scavenger / Knowledge；这三者由机器在运行时按精确公式叠加。
  * 表只依赖服务端的原版战利品表，因此所有机器共享。</p>
+ *
+ * <p>刷怪蛋是附加入口：对应生物在首次出现时通过 {@link #register(ServerLevel, String)}
+ * 懒计算并加入同一张总表，不影响原有预计算范围。</p>
  */
 public final class AdvancedSlaughterhouseExpectationCache {
 
@@ -80,6 +83,14 @@ public final class AdvancedSlaughterhouseExpectationCache {
 
     public static void onServerStopped(ServerStoppedEvent event) {
         current = null;
+    }
+
+    /**
+     * 把某个生物加入全局期望表；第一次调用时懒计算，之后直接命中缓存。
+     * 用于输入总线中首次出现的刷怪蛋。
+     */
+    public static boolean register(ServerLevel level, String mobName) {
+        return get(level, mobName) != null;
     }
 
     @Nullable
@@ -185,7 +196,7 @@ public final class AdvancedSlaughterhouseExpectationCache {
     private static MobTable computeMobTable(ServerLevel level, String mobName, int maxLooting,
                                             Set<ResourceLocation> bannedMobs) {
         ResourceLocation mobId = normalizeMobId(mobName);
-        if (mobId == null || !"minecraft".equals(mobId.getNamespace())) {
+        if (mobId == null) {
             return null;
         }
         EntityType<?> type = EntityType.byString(mobId.toString()).orElse(null);
