@@ -24,7 +24,9 @@ loom {
         defaultRefmapName = "vividtech.refmap.json"
     }
     forge {
-        mixinConfigs = ["vividtech.mixins.json"]
+        // The mixin config is declared in META-INF/MANIFEST.MF. Passing it through
+        // Loom's -mixin.config launcher argument makes Forge look it up before the
+        // mod resource roots are mounted, which fails in this directory-based dev run.
     }
 
     runs {

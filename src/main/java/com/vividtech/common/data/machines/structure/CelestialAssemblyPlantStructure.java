@@ -11,7 +11,8 @@ public class CelestialAssemblyPlantStructure {
      * 导出结构使用的是默认坐标轴 (LEFT, UP, FRONT)，控制器会被贴在侧墙上、正面沿墙。
      * 绕 Y 轴顺时针旋转 90° 后，char 轴变成 FRONT，控制器正面朝向结构外侧。
      */
-    public static final FactoryBlockPattern CELESTIAL_ASSEMBLY_PLANT = FactoryBlockPattern
+    public static FactoryBlockPattern create() {
+        return FactoryBlockPattern
             .start(FRONT, UP, RIGHT)
             .aisle(
                     "AAAAAAAAAAAAAAAAAAA",
@@ -450,4 +451,5 @@ public class CelestialAssemblyPlantStructure {
                     "                   ",
                     "                   "
             );
+    }
 }

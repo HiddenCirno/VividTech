@@ -25,6 +25,7 @@ import com.vividtech.common.machine.multiblock.electric.AdvancedSlaughterhouseMa
 import com.vividtech.common.machine.multiblock.electric.AtomicReconstructorMachine;
 import com.vividtech.common.machine.multiblock.electric.AtmosphericCollectionUnitMachine;
 import com.vividtech.common.machine.multiblock.electric.BasicIntegratedOreProcessorMachine;
+import com.vividtech.common.machine.multiblock.electric.CaelumAssemblyFactoryMachine;
 import com.vividtech.common.machine.multiblock.electric.ElectricNeutronActivatorMachine;
 import com.vividtech.common.command.PatternKind;
 import com.vividtech.common.item.PatternBoxAdvancedBehavior;
@@ -62,6 +63,7 @@ import com.gregtechceu.gtceu.api.recipe.GTRecipeType;
 import com.gregtechceu.gtceu.api.recipe.OverclockingLogic;
 import com.gregtechceu.gtceu.client.renderer.machine.SimpleGeneratorMachineRenderer;
 import com.gregtechceu.gtceu.common.data.GTCreativeModeTabs;
+import com.gregtechceu.gtceu.common.data.GCyMBlocks;
 import com.gregtechceu.gtceu.common.data.GTBlocks;
 import com.gregtechceu.gtceu.common.data.GTItems;
 import com.gregtechceu.gtceu.common.data.GTMachines;
@@ -1214,7 +1216,7 @@ public class VividMachines {
                     Component.translatable("vividtech.machine.celestial_assembly_plant.tooltip.4"),
                     Component.translatable("vividtech.machine.celestial_assembly_plant.tooltip.5"))
             .tooltipBuilder(VIVID_ADD)
-            .pattern(definition -> CelestialAssemblyPlantStructure.CELESTIAL_ASSEMBLY_PLANT
+            .pattern(definition -> CelestialAssemblyPlantStructure.create()
                     .where("M", Predicates.controller(Predicates.blocks(definition.get())))
                     .where("A", Predicates.blocks(Registries.getBlock("kubejs:high_strength_concrete")))
                     .where("B", celestialAssemblyPlantCasing())
@@ -1231,6 +1233,46 @@ public class VividMachines {
                     .build())
             .workableCasingRenderer(
                     new ResourceLocation("gtlcore", "block/casings/pikyonium_machine_casing"),
+                    GTCEu.id("block/multiblock/fusion_reactor"))
+            .register();
+
+    public static final MultiblockMachineDefinition CAELUM_ASSEMBLY_FACTORY = REGISTRATE
+            .multiblock("caelum_assembly_factory", CaelumAssemblyFactoryMachine::new)
+            .langValue("Caelum Advanced Assembly Factory")
+            .tier(GTValues.UHV)
+            .rotationState(RotationState.NON_Y_AXIS)
+            .allowExtendedFacing(false)
+            .recipeType(GTRecipeTypes.ASSEMBLY_LINE_RECIPES)
+            .recipeType(GTLRecipeTypes.COMPONENT_ASSEMBLY_LINE_RECIPES)
+            .recipeType(GTLRecipeTypes.CIRCUIT_ASSEMBLY_LINE_RECIPES)
+            .recipeModifiers(GTRecipeModifiers.PARALLEL_HATCH,
+                    GTRecipeModifiers.ELECTRIC_OVERCLOCK.apply(OverclockingLogic.PERFECT_OVERCLOCK_SUBTICK))
+            .appearanceBlock(GCyMBlocks.CASING_SHOCK_PROOF)
+            .tooltips(Component.translatable("vividtech.machine.caelum_assembly_factory.tooltip.0"),
+                    Component.translatable("vividtech.machine.caelum_assembly_factory.tooltip.1"),
+                    Component.translatable("vividtech.machine.caelum_assembly_factory.tooltip.2"),
+                    Component.translatable("vividtech.machine.caelum_assembly_factory.tooltip.3"),
+                    Component.translatable("vividtech.machine.caelum_assembly_factory.tooltip.4"),
+                    Component.translatable("vividtech.machine.caelum_assembly_factory.tooltip.5"),
+                    Component.translatable("vividtech.machine.caelum_assembly_factory.tooltip.6"))
+            .tooltipBuilder(VIVID_ADD)
+            .pattern(definition -> CelestialAssemblyPlantStructure.create()
+                    .where("M", Predicates.controller(Predicates.blocks(definition.get())))
+                    .where("A", Predicates.blocks(Registries.getBlock("kubejs:high_strength_concrete")))
+                    .where("B", caelumAssemblyFactoryCasing())
+                    .where("C", Predicates.blocks(ChemicalHelper.getBlock(TagPrefix.frameGt, GTMaterials.Tritanium)))
+                    .where("D", Predicates.blocks(GCyMBlocks.CASING_SHOCK_PROOF.get()))
+                    .where("E", Predicates.blocks(GTBlocks.CASING_GRATE.get()))
+                    .where("F", Predicates.blocks(GTBlocks.CASING_POLYTETRAFLUOROETHYLENE_PIPE.get()))
+                    .where("G", Predicates.blocks(ChemicalHelper.getBlock(TagPrefix.frameGt, GTMaterials.Naquadria)))
+                    .where("H", Predicates.blocks(Registries.getBlock("kubejs:machine_casing_circuit_assembly_line")))
+                    .where("I", Predicates.blocks(GTBlocks.CASING_STEEL_SOLID.get()))
+                    .where("J", Predicates.blocks(Registries.getBlock("kubejs:space_elevator_internal_support")))
+                    .where("K", Predicates.blocks(GTBlocks.CASING_ASSEMBLY_LINE.get()))
+                    .where("L", Predicates.blocks(GTBlocks.SUPERCONDUCTING_COIL.get()))
+                    .build())
+            .workableCasingRenderer(
+                    GTCEu.id("block/casings/gcym/shock_proof_cutting_casing"),
                     GTCEu.id("block/multiblock/fusion_reactor"))
             .register();
 
@@ -1271,6 +1313,28 @@ public class VividMachines {
                 .or(Predicates.abilities(PartAbility.INPUT_ENERGY)
                         .setMinGlobalLimited(1).setMaxGlobalLimited(16).setPreviewCount(1))
                 .or(Predicates.abilities(PartAbility.MAINTENANCE).setExactLimit(1))
+                .or(Predicates.abilities(PartAbility.PARALLEL_HATCH).setMaxGlobalLimited(1))
+                .or(Predicates.abilities(PartAbility.IMPORT_ITEMS).setPreviewCount(1))
+                .or(Predicates.abilities(PartAbility.EXPORT_ITEMS).setPreviewCount(1))
+                .or(Predicates.abilities(PartAbility.IMPORT_FLUIDS).setPreviewCount(1))
+                .or(Predicates.abilities(PartAbility.EXPORT_FLUIDS).setPreviewCount(1));
+        if (ConfigHolder.INSTANCE.machines.enableResearch) {
+            return casing.or(Predicates.abilities(PartAbility.DATA_ACCESS, PartAbility.OPTICAL_DATA_RECEPTION)
+                    .setExactLimit(1));
+        }
+        return casing;
+    }
+
+    /**
+     * “苍穹”先进自动组装工厂的 B 位：洁净不锈钢机械方块。
+     * 不强制维护仓；能源仓 0~16 个，激光靶仓 0~4 个，可选并行控制仓与输入输出仓。
+     */
+    private static TraceabilityPredicate caelumAssemblyFactoryCasing() {
+        TraceabilityPredicate casing = Predicates.blocks(GTBlocks.CASING_STAINLESS_CLEAN.get())
+                .or(Predicates.abilities(PartAbility.INPUT_ENERGY)
+                        .setMaxGlobalLimited(16).setPreviewCount(1))
+                .or(Predicates.abilities(PartAbility.INPUT_LASER)
+                        .setMaxGlobalLimited(4).setPreviewCount(1))
                 .or(Predicates.abilities(PartAbility.PARALLEL_HATCH).setMaxGlobalLimited(1))
                 .or(Predicates.abilities(PartAbility.IMPORT_ITEMS).setPreviewCount(1))
                 .or(Predicates.abilities(PartAbility.EXPORT_ITEMS).setPreviewCount(1))

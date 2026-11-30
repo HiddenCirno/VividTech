@@ -9,6 +9,7 @@ import com.hepdd.gtmthings.data.CustomItems;
 import org.gtlcore.gtlcore.common.data.GTLItems;
 import org.gtlcore.gtlcore.common.data.GTLMachines;
 import org.gtlcore.gtlcore.common.data.GTLMaterials;
+import org.gtlcore.gtlcore.common.data.machines.AdvancedMultiBlockMachineA;
 import org.gtlcore.gtlcore.common.data.machines.AdvancedMultiBlockMachineB;
 import org.gtlcore.gtlcore.common.data.machines.MultiBlockMachineA;
 
@@ -187,6 +188,36 @@ public class VividGTAddon implements IGTAddon {
         addAdvancedSlaughterhouseRecipes(provider);
         addElectricNeutronActivatorRecipe(provider);
         addCelestialAssemblyPlantRecipe(provider);
+        addCaelumAssemblyFactoryRecipe(provider);
+    }
+
+    private static void addCaelumAssemblyFactoryRecipe(Consumer<FinishedRecipe> provider) {
+        GTRecipeTypes.ASSEMBLY_LINE_RECIPES.recipeBuilder("caelum_assembly_factory")
+                .inputItems(GTBlocks.CASING_ASSEMBLY_LINE.asStack(64))
+                .inputItems(AdvancedMultiBlockMachineB.ADVANCED_ASSEMBLY_LINE.asStack(32))
+                .inputItems(AdvancedMultiBlockMachineA.CIRCUIT_ASSEMBLY_LINE.asStack(16))
+                .inputItems(MultiBlockMachineA.COMPONENT_ASSEMBLY_LINE.asStack(4))
+                .inputItems(GTItems.ROBOT_ARM_ZPM, 64)
+                .inputItems(GTItems.ROBOT_ARM_UV, 32)
+                .inputItems(GTItems.CONVEYOR_MODULE_ZPM, 64)
+                .inputItems(GTItems.CONVEYOR_MODULE_UV, 32)
+                .inputItems(TagPrefix.plateDouble, GTLMaterials.Orichalcum, 64)
+                .inputItems(CustomTags.UV_CIRCUITS, 64)
+                .inputItems(CustomTags.UHV_CIRCUITS, 32)
+                .inputItems(CustomTags.UEV_CIRCUITS, 16)
+                .inputFluids(GTMaterials.Lubricant.getFluid(16000))
+                .inputFluids(GTMaterials.Naquadria.getFluid(9216))
+                .inputFluids(GTMaterials.Lawrencium.getFluid(2304))
+                .inputFluids(GTLMaterials.MutatedLivingSolder.getFluid(8000))
+                .outputItems(VividMachines.CAELUM_ASSEMBLY_FACTORY.asStack())
+                .stationResearch(b -> b.researchId("vividtech_caelum_assembly_factory")
+                        .researchStack(MultiBlockMachineA.COMPONENT_ASSEMBLY_LINE.asStack())
+                        .dataStack(GTItems.TOOL_DATA_MODULE.asStack())
+                        .EUt(VA[GTValues.UHV])
+                        .CWUt(512, 4_096_000))
+                .duration(20 * 300)
+                .EUt(VA[GTValues.UHV])
+                .save(provider);
     }
 
     private static void addCelestialAssemblyPlantRecipe(Consumer<FinishedRecipe> provider) {
