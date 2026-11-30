@@ -305,6 +305,29 @@ public class VividGTAddon implements IGTAddon {
                 .duration(200)
                 .save(provider);
 
+        // 晶质铀也会无电路产出铀-238，这里用电路 1 区分镭。
+        type.recipeBuilder("vividtech_matter_reshaping_radium")
+                .circuitMeta(1)
+                .inputItems(TagPrefix.dust, GTMaterials.Uraninite, 1)
+                .outputItems(TagPrefix.dust, GTMaterials.Radium, 1)
+                .EUt(GTValues.VA[GTValues.EV])
+                .duration(200)
+                .save(provider);
+
+        type.recipeBuilder("vividtech_matter_reshaping_actinium")
+                .inputItems(TagPrefix.dust, GTMaterials.Radium, 1)
+                .outputItems(TagPrefix.dust, GTMaterials.Actinium, 1)
+                .EUt(GTValues.VA[GTValues.EV])
+                .duration(200)
+                .save(provider);
+
+        type.recipeBuilder("vividtech_matter_reshaping_copper76")
+                .inputItems(TagPrefix.dust, GTMaterials.Copper, 1)
+                .outputItems(TagPrefix.dust, GTLMaterials.Copper76, 1)
+                .EUt(GTValues.VA[GTValues.EV])
+                .duration(200)
+                .save(provider);
+
         type.recipeBuilder("vividtech_matter_reshaping_uranium_235")
                 .inputItems(TagPrefix.dust, GTMaterials.Uranium238, 1)
                 .outputItems(TagPrefix.dust, GTMaterials.Uranium235, 1)
@@ -316,6 +339,23 @@ public class VividGTAddon implements IGTAddon {
                 .circuitMeta(1)
                 .inputItems(TagPrefix.dust, GTMaterials.Uranium238, 1)
                 .outputItems(TagPrefix.dust, GTMaterials.Polonium, 1)
+                .EUt(GTValues.VA[GTValues.EV])
+                .duration(200)
+                .save(provider);
+
+        // 铀粉已有 1 号电路产出钋，这里用 2、3 号电路区分 Pa / Np。
+        type.recipeBuilder("vividtech_matter_reshaping_protactinium")
+                .circuitMeta(2)
+                .inputItems(TagPrefix.dust, GTMaterials.Uranium238, 1)
+                .outputItems(TagPrefix.dust, GTMaterials.Protactinium, 1)
+                .EUt(GTValues.VA[GTValues.EV])
+                .duration(200)
+                .save(provider);
+
+        type.recipeBuilder("vividtech_matter_reshaping_neptunium")
+                .circuitMeta(3)
+                .inputItems(TagPrefix.dust, GTMaterials.Uranium238, 1)
+                .outputItems(TagPrefix.dust, GTMaterials.Neptunium, 1)
                 .EUt(GTValues.VA[GTValues.EV])
                 .duration(200)
                 .save(provider);
