@@ -19,7 +19,7 @@ import org.jetbrains.annotations.Nullable;
  */
 public class BasicIntegratedOreProcessorMachine extends WorkableElectricMultiblockMachine {
 
-    public static final int MAX_PARALLEL = 16;
+    public static final int MAX_PARALLEL = 64;
 
     public BasicIntegratedOreProcessorMachine(IMachineBlockEntity holder) {
         super(holder);

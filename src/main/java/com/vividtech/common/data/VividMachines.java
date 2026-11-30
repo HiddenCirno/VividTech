@@ -803,7 +803,11 @@ public class VividMachines {
                     .where("a", Predicates.blocks(GTBlocks.CASING_INVAR_HEATPROOF.get()))
                     .where("c", Predicates.blocks(GTBlocks.CASING_STEEL_SOLID.get())
                             .setMinGlobalLimited(60)
-                            .or(Predicates.autoAbilities(definition.getRecipeTypes()))
+                            .or(Predicates.abilities(PartAbility.INPUT_ENERGY)
+                                    .setMinGlobalLimited(1).setMaxGlobalLimited(4).setPreviewCount(1))
+                            .or(Predicates.abilities(PartAbility.IMPORT_ITEMS).setPreviewCount(1))
+                            .or(Predicates.abilities(PartAbility.EXPORT_ITEMS).setPreviewCount(1))
+                            .or(Predicates.abilities(PartAbility.IMPORT_FLUIDS).setPreviewCount(1))
                             .or(Predicates.abilities(PartAbility.MAINTENANCE).setExactLimit(1)))
                     .where("b", Predicates.blocks(GTBlocks.CASING_TEMPERED_GLASS.get()))
                     .where("d", Predicates.blocks(ChemicalHelper.getBlock(TagPrefix.frameGt, GTMaterials.Steel)))
@@ -824,7 +828,8 @@ public class VividMachines {
             .rotationState(RotationState.ALL)
             .allowExtendedFacing(false)
             .recipeType(VividRecipeTypes.CRYSTAL_AGGREGATION_RECIPES)
-            .recipeModifier(CrystalAggregationFactoryMachine::modifyRecipe)
+            .recipeModifiers(GTRecipeModifiers.PARALLEL_HATCH,
+                    CrystalAggregationFactoryMachine::modifyRecipe)
             .appearanceBlock(GTBlocks.CASING_ALUMINIUM_FROSTPROOF)
             .tooltips(
                     Component.translatable("vividtech.machine.crystal_aggregation_factory.tooltip.0"),
@@ -832,7 +837,8 @@ public class VividMachines {
                     Component.translatable("vividtech.machine.crystal_aggregation_factory.tooltip.2"),
                     Component.translatable("vividtech.machine.crystal_aggregation_factory.tooltip.3"),
                     Component.translatable("vividtech.machine.crystal_aggregation_factory.tooltip.4"),
-                    Component.translatable("vividtech.machine.crystal_aggregation_factory.tooltip.5"))
+                    Component.translatable("vividtech.machine.crystal_aggregation_factory.tooltip.5"),
+                    Component.translatable("vividtech.machine.crystal_aggregation_factory.tooltip.6"))
             .tooltipBuilder(VIVID_ADD)
             .pattern(definition -> FactoryBlockPattern.start(RelativeDirection.FRONT, RelativeDirection.UP, RelativeDirection.RIGHT)
                     .aisle("         ", "  AAAAA  ", " AABBBAA ", " ABBBBBA ", " ABBBBBA ", " ABBBBBA ", " AABBBAA ", "  AAAAA  ", "         ")
@@ -1015,12 +1021,13 @@ public class VividMachines {
     private static TraceabilityPredicate crystalAggregationFactoryCasing() {
         return Predicates.blocks(GTBlocks.CASING_ALUMINIUM_FROSTPROOF.get())
                 .or(Predicates.abilities(PartAbility.INPUT_ENERGY)
-                        .setMinGlobalLimited(1).setMaxGlobalLimited(8).setPreviewCount(1))
+                        .setMinGlobalLimited(1).setMaxGlobalLimited(4).setPreviewCount(1))
                 .or(Predicates.abilities(PartAbility.IMPORT_ITEMS).setPreviewCount(1))
                 .or(Predicates.abilities(PartAbility.EXPORT_ITEMS).setPreviewCount(1))
                 .or(Predicates.abilities(PartAbility.IMPORT_FLUIDS).setPreviewCount(1))
                 .or(Predicates.abilities(PartAbility.EXPORT_FLUIDS).setPreviewCount(1))
-                .or(Predicates.abilities(PartAbility.MAINTENANCE).setExactLimit(1));
+                .or(Predicates.abilities(PartAbility.MAINTENANCE).setExactLimit(1))
+                .or(Predicates.abilities(PartAbility.PARALLEL_HATCH).setMaxGlobalLimited(1));
     }
 
     /**

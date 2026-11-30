@@ -6,7 +6,8 @@
   "refmap": "vividtech.refmap.json",
   "mixins": [
     "RecipeHelperOverclockMixin",
-    "MEPatternBufferCatalystSizeMixin"
+    "MEPatternBufferCatalystSizeMixin",
+    "IntegratedOreProcessorLaserMixin"
   ],
   "client": [],
   "server": []
