@@ -367,6 +367,95 @@ public class VividGTAddon implements IGTAddon {
                 .duration(200)
                 .save(provider);
 
+        // 独居石稀土族：保留 1=Er、2=Lu、3=Y，其余元素使用 4..14 号电路。
+        type.recipeBuilder("vividtech_matter_reshaping_monazite_ytterbium")
+                .circuitMeta(4)
+                .inputItems(TagPrefix.dust, GTMaterials.Monazite, 1)
+                .outputItems(TagPrefix.dust, GTMaterials.Ytterbium, 1)
+                .EUt(GTValues.VA[GTValues.EV])
+                .duration(200)
+                .save(provider);
+
+        type.recipeBuilder("vividtech_matter_reshaping_monazite_thulium")
+                .circuitMeta(5)
+                .inputItems(TagPrefix.dust, GTMaterials.Monazite, 1)
+                .outputItems(TagPrefix.dust, GTMaterials.Thulium, 1)
+                .EUt(GTValues.VA[GTValues.EV])
+                .duration(200)
+                .save(provider);
+
+        type.recipeBuilder("vividtech_matter_reshaping_monazite_terbium")
+                .circuitMeta(6)
+                .inputItems(TagPrefix.dust, GTMaterials.Monazite, 1)
+                .outputItems(TagPrefix.dust, GTMaterials.Terbium, 1)
+                .EUt(GTValues.VA[GTValues.EV])
+                .duration(200)
+                .save(provider);
+
+        type.recipeBuilder("vividtech_matter_reshaping_monazite_dysprosium")
+                .circuitMeta(7)
+                .inputItems(TagPrefix.dust, GTMaterials.Monazite, 1)
+                .outputItems(TagPrefix.dust, GTMaterials.Dysprosium, 1)
+                .EUt(GTValues.VA[GTValues.EV])
+                .duration(200)
+                .save(provider);
+
+        type.recipeBuilder("vividtech_matter_reshaping_monazite_holmium")
+                .circuitMeta(8)
+                .inputItems(TagPrefix.dust, GTMaterials.Monazite, 1)
+                .outputItems(TagPrefix.dust, GTMaterials.Holmium, 1)
+                .EUt(GTValues.VA[GTValues.EV])
+                .duration(200)
+                .save(provider);
+
+        type.recipeBuilder("vividtech_matter_reshaping_monazite_lanthanum")
+                .circuitMeta(9)
+                .inputItems(TagPrefix.dust, GTMaterials.Monazite, 1)
+                .outputItems(TagPrefix.dust, GTMaterials.Lanthanum, 1)
+                .EUt(GTValues.VA[GTValues.EV])
+                .duration(200)
+                .save(provider);
+
+        type.recipeBuilder("vividtech_matter_reshaping_monazite_cerium")
+                .circuitMeta(10)
+                .inputItems(TagPrefix.dust, GTMaterials.Monazite, 1)
+                .outputItems(TagPrefix.dust, GTMaterials.Cerium, 1)
+                .EUt(GTValues.VA[GTValues.EV])
+                .duration(200)
+                .save(provider);
+
+        type.recipeBuilder("vividtech_matter_reshaping_monazite_praseodymium")
+                .circuitMeta(11)
+                .inputItems(TagPrefix.dust, GTMaterials.Monazite, 1)
+                .outputItems(TagPrefix.dust, GTMaterials.Praseodymium, 1)
+                .EUt(GTValues.VA[GTValues.EV])
+                .duration(200)
+                .save(provider);
+
+        type.recipeBuilder("vividtech_matter_reshaping_monazite_neodymium")
+                .circuitMeta(12)
+                .inputItems(TagPrefix.dust, GTMaterials.Monazite, 1)
+                .outputItems(TagPrefix.dust, GTMaterials.Neodymium, 1)
+                .EUt(GTValues.VA[GTValues.EV])
+                .duration(200)
+                .save(provider);
+
+        type.recipeBuilder("vividtech_matter_reshaping_monazite_gadolinium")
+                .circuitMeta(13)
+                .inputItems(TagPrefix.dust, GTMaterials.Monazite, 1)
+                .outputItems(TagPrefix.dust, GTMaterials.Gadolinium, 1)
+                .EUt(GTValues.VA[GTValues.EV])
+                .duration(200)
+                .save(provider);
+
+        type.recipeBuilder("vividtech_matter_reshaping_monazite_scandium")
+                .circuitMeta(14)
+                .inputItems(TagPrefix.dust, GTMaterials.Monazite, 1)
+                .outputItems(TagPrefix.dust, GTMaterials.Scandium, 1)
+                .EUt(GTValues.VA[GTValues.EV])
+                .duration(200)
+                .save(provider);
+
         type.recipeBuilder("vividtech_matter_reshaping_potassium_iodide")
                 .circuitMeta(6)
                 .inputItems(TagPrefix.dust, GTMaterials.Potassium, 1)
