@@ -884,6 +884,40 @@ public class VividGTAddon implements IGTAddon {
                     .save(provider);
         }
 
+        ItemStack seaweedExtract = item("kubejs", "tcetieseaweedextract");
+        if (seaweedExtract.isEmpty()) {
+            GTCEu.LOGGER.warn("[VividTech] Missing kubejs:tcetieseaweedextract; skipping seaweed recipes");
+        } else {
+            type.recipeBuilder("vividtech_matter_reshaping_seaweed_extract")
+                    .inputFluids(GTLMaterials.SeaweedBroth.getFluid(1_000))
+                    .outputItems(seaweedExtract)
+                    .EUt(GTValues.VA[GTValues.EV])
+                    .duration(200)
+                    .save(provider);
+
+            type.recipeBuilder("vividtech_matter_reshaping_seaweed_broth")
+                    .inputItems(seaweedExtract)
+                    .inputFluids(GTLMaterials.UnknownNutrientAgar.getFluid(1_000))
+                    .inputFluids(GTMaterials.Methane.getFluid(1_000))
+                    .inputItems(TagPrefix.dustTiny, GTLMaterials.Mithril, 1)
+                    .inputItems(GTItems.ENERGIUM_DUST, 1)
+                    .outputFluids(GTLMaterials.SeaweedBroth.getFluid(2_000))
+                    .EUt(GTValues.VA[GTValues.EV])
+                    .duration(200)
+                    .save(provider);
+        }
+
+        // 邻苯二甲酸 C8H6O4：沿用单步配方的半元素配平。
+        type.recipeBuilder("vividtech_matter_reshaping_phthalic_acid")
+                .circuitMeta(17)
+                .inputItems(TagPrefix.dust, GTMaterials.Carbon, 8)
+                .inputFluids(GTMaterials.Hydrogen.getFluid(3_000))
+                .inputFluids(GTMaterials.Oxygen.getFluid(2_000))
+                .outputFluids(GTMaterials.PhthalicAcid.getFluid(1_000))
+                .EUt(GTValues.VA[GTValues.EV])
+                .duration(200)
+                .save(provider);
+
         type.recipeBuilder("vividtech_matter_reshaping_samarium")
                 .inputItems(TagPrefix.dust, GTLMaterials.SamariumRefinedPowder, 1)
                 .outputItems(TagPrefix.dust, GTMaterials.Samarium, 1)
