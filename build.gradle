@@ -106,7 +106,15 @@ dependencies {
         it.officialMojangMappings { nameSyntheticMembers = false }
     }
 
-    modImplementation("com.gregtechceu.gtceu:gtceu-$project.minecraft_version:$project.gtceu_version") { transitive = false }
+    // GTCEu 1.4.4's JEI fluid-tooltip mixin targets the pre-15.48 JEI signature and
+    // crashes the dev client against JEI 15.49.0.188. Use a local copy with that one
+    // mixin entry removed when present (see tools/patch-gtceu-dev-jar.py).
+    def patchedGtceuJar = file("dev/gtceu-${project.minecraft_version}-${project.gtceu_version}-dev-patched.jar")
+    if (patchedGtceuJar.exists()) {
+        modImplementation files(patchedGtceuJar)
+    } else {
+        modImplementation("com.gregtechceu.gtceu:gtceu-$project.minecraft_version:$project.gtceu_version") { transitive = false }
+    }
     modImplementation("com.lowdragmc.ldlib:ldlib-forge-$project.minecraft_version:$project.ldlib_version") { transitive = false }
     modImplementation("com.tterrag.registrate:Registrate:$project.registrate_version")
 
@@ -140,6 +148,10 @@ dependencies {
     modImplementation("curse.maven:ftb-chunks-forge-314906:5378090") { transitive = false }
     modCompileOnly("curse.maven:jade-324717:4986594")
     modLocalRuntime("curse.maven:jade-324717:4986594")
+    // Match GTLCore's compile-time JEI (15.49.0.188) so its JEI mixins resolve in dev.
+    modCompileOnly("mezz.jei:jei-$project.minecraft_version-forge-api:$project.jei_version") { transitive = false }
+    modCompileOnly("mezz.jei:jei-$project.minecraft_version-common-api:$project.jei_version") { transitive = false }
+    modRuntimeOnly("mezz.jei:jei-$project.minecraft_version-forge:$project.jei_version") { transitive = false }
     // Local copies of GTLCore's optional/mandatory runtime deps for the dev client.
     modImplementation fileTree(dir: 'libs', include: '*.jar')
     implementation files("../GTLCore/cgse-engine/build/libs/cgse-engine-0.3.1.jar")
