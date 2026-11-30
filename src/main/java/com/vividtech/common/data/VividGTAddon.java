@@ -13,6 +13,7 @@ import org.gtlcore.gtlcore.common.data.machines.AdvancedMultiBlockMachineA;
 import org.gtlcore.gtlcore.common.data.machines.AdvancedMultiBlockMachineB;
 import org.gtlcore.gtlcore.common.data.machines.MultiBlockMachineA;
 
+import com.gregtechceu.gtceu.GTCEu;
 import com.gregtechceu.gtceu.api.GTCEuAPI;
 import com.gregtechceu.gtceu.api.GTValues;
 import com.gregtechceu.gtceu.api.addon.GTAddon;
@@ -23,6 +24,7 @@ import com.gregtechceu.gtceu.api.data.chemical.material.info.MaterialFlags;
 import com.gregtechceu.gtceu.api.data.chemical.material.properties.PropertyKey;
 import com.gregtechceu.gtceu.api.data.tag.TagPrefix;
 import com.gregtechceu.gtceu.api.machine.MachineDefinition;
+import com.gregtechceu.gtceu.api.recipe.GTRecipeType;
 import com.gregtechceu.gtceu.api.registry.registrate.GTRegistrate;
 import com.gregtechceu.gtceu.common.data.GTBlocks;
 import com.gregtechceu.gtceu.common.data.GTItems;
@@ -41,13 +43,17 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.recipes.FinishedRecipe;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.tags.ItemTags;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Blocks;
 
+import com.gregtechceu.gtceu.data.recipe.builder.GTRecipeBuilder;
+
 import java.util.LinkedHashMap;
+import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import java.util.function.Consumer;
@@ -797,6 +803,87 @@ public class VividGTAddon implements IGTAddon {
                 .duration(200)
                 .save(provider);
 
+        // 按现有塑料单步配方的元素配平：C20H12O3。
+        type.recipeBuilder("vividtech_matter_reshaping_polyetheretherketone")
+                .circuitMeta(15)
+                .inputItems(TagPrefix.dust, GTMaterials.Carbon, 20)
+                .inputFluids(GTMaterials.Hydrogen.getFluid(6_000))
+                .inputFluids(GTMaterials.Oxygen.getFluid(1_500))
+                .outputFluids(GTLMaterials.Polyetheretherketone.getFluid(1_000))
+                .EUt(GTValues.VA[GTValues.EV])
+                .duration(200)
+                .save(provider);
+
+        // 按现有塑料单步配方的元素配平：C22H12N2O6。
+        type.recipeBuilder("vividtech_matter_reshaping_polyimide")
+                .circuitMeta(16)
+                .inputItems(TagPrefix.dust, GTMaterials.Carbon, 22)
+                .inputFluids(GTMaterials.Hydrogen.getFluid(6_000))
+                .inputFluids(GTMaterials.Nitrogen.getFluid(1_000))
+                .inputFluids(GTMaterials.Oxygen.getFluid(3_000))
+                .outputFluids(GTLMaterials.Polyimide.getFluid(1_000))
+                .EUt(GTValues.VA[GTValues.EV])
+                .duration(200)
+                .save(provider);
+
+        for (PlantBallSource source : PLANT_BALL_SOURCES) {
+            plantBallVariant(type, "vividtech_matter_reshaping_mutagen", source, 8, 0)
+                    .inputItems(TagPrefix.dust, GTMaterials.Naquadria, 1)
+                    .inputFluids(GTMaterials.DistilledWater.getFluid(1_000))
+                    .outputFluids(GTMaterials.Mutagen.getFluid(1_000))
+                    .save(provider);
+        }
+
+        type.recipeBuilder("vividtech_matter_reshaping_sterilized_growth_medium")
+                .inputItems(TagPrefix.dust, GTMaterials.Meat, 8)
+                .inputItems(TagPrefix.dust, GTMaterials.Salt, 4)
+                .inputItems(TagPrefix.dust, GTMaterials.Calcium, 4)
+                .inputFluids(GTMaterials.Mutagen.getFluid(4_000))
+                .outputFluids(GTMaterials.SterileGrowthMedium.getFluid(4_000))
+                .EUt(GTValues.VA[GTValues.EV])
+                .duration(200)
+                .save(provider);
+
+        for (PlantBallSource source : PLANT_BALL_SOURCES) {
+            plantBallVariant(type, "vividtech_matter_reshaping_bacterial_sludge", source, 4, 1)
+                    .inputFluids(GTMaterials.DistilledWater.getFluid(1_000))
+                    .outputFluids(GTMaterials.BacterialSludge.getFluid(1_000))
+                    .save(provider);
+        }
+
+        for (PlantBallSource source : PLANT_BALL_SOURCES) {
+            plantBallVariant(type, "vividtech_matter_reshaping_bacteria", source, 4, 2)
+                    .inputFluids(GTMaterials.DistilledWater.getFluid(1_000))
+                    .outputFluids(GTMaterials.Bacteria.getFluid(1_000))
+                    .save(provider);
+        }
+
+        for (PlantBallSource source : PLANT_BALL_SOURCES) {
+            plantBallVariant(type, "vividtech_matter_reshaping_biomass", source, 4, 0)
+                    .inputFluids(GTMaterials.Water.getFluid(1_000))
+                    .outputFluids(GTMaterials.Biomass.getFluid(1_000))
+                    .save(provider);
+        }
+
+        ItemStack algaeExtract = item("kubejs", "tcetieseaweedextract", 16);
+        if (algaeExtract.isEmpty()) {
+            GTCEu.LOGGER.warn("[VividTech] Missing kubejs:tcetieseaweedextract; skipping biohmediumsterilized recipe");
+        } else {
+            type.recipeBuilder("vividtech_matter_reshaping_biohmediumsterilized")
+                    .circuitMeta(3)
+                    .inputItems(TagPrefix.dust, GTMaterials.Meat, 2)
+                    .inputItems(TagPrefix.dust, GTMaterials.Salt, 1)
+                    .inputItems(TagPrefix.dust, GTMaterials.Calcium, 1)
+                    .inputItems(GTItems.STEM_CELLS, 64)
+                    .inputItems(algaeExtract)
+                    .inputItems(TagPrefix.dust, GTMaterials.Tritanium, 1)
+                    .inputFluids(GTMaterials.Mutagen.getFluid(1_000))
+                    .outputFluids(GTLMaterials.BiohmediumSterilized.getFluid(1_000))
+                    .EUt(GTValues.VA[GTValues.EV])
+                    .duration(200)
+                    .save(provider);
+        }
+
         type.recipeBuilder("vividtech_matter_reshaping_samarium")
                 .inputItems(TagPrefix.dust, GTLMaterials.SamariumRefinedPowder, 1)
                 .outputItems(TagPrefix.dust, GTMaterials.Samarium, 1)
@@ -1401,6 +1488,49 @@ public class VividGTAddon implements IGTAddon {
     private static ItemStack item(String namespace, String path) {
         Item item = BuiltInRegistries.ITEM.get(new ResourceLocation(namespace, path));
         return item == Items.AIR ? ItemStack.EMPTY : new ItemStack(item);
+    }
+
+    private static ItemStack item(String namespace, String path, int count) {
+        ItemStack stack = item(namespace, path);
+        if (!stack.isEmpty()) {
+            stack.setCount(count);
+        }
+        return stack;
+    }
+
+    private record PlantBallSource(String id, Object input, int itemsPerBall) {}
+
+    /** GT 压缩机中所有能产出植物球的单步材料。 */
+    private static final List<PlantBallSource> PLANT_BALL_SOURCES = List.of(
+            new PlantBallSource("sapling", ItemTags.SAPLINGS, 1),
+            new PlantBallSource("wheat", Items.WHEAT, 8),
+            new PlantBallSource("potato", Items.POTATO, 8),
+            new PlantBallSource("carrot", Items.CARROT, 8),
+            new PlantBallSource("cactus", Items.CACTUS, 8),
+            new PlantBallSource("sugar_cane", Items.SUGAR_CANE, 8),
+            new PlantBallSource("brown_mushroom", Items.BROWN_MUSHROOM, 8),
+            new PlantBallSource("red_mushroom", Items.RED_MUSHROOM, 8),
+            new PlantBallSource("beetroot", Items.BEETROOT, 8),
+            new PlantBallSource("moss_block", Items.MOSS_BLOCK, 8),
+            new PlantBallSource("nether_wart_block", Items.NETHER_WART_BLOCK, 8),
+            new PlantBallSource("crimson_stem", Items.CRIMSON_STEM, 8),
+            new PlantBallSource("warped_stem", Items.WARPED_STEM, 8),
+            new PlantBallSource("brain_coral", Items.BRAIN_CORAL, 8),
+            new PlantBallSource("bubble_coral", Items.BUBBLE_CORAL, 8),
+            new PlantBallSource("fire_coral", Items.FIRE_CORAL, 8),
+            new PlantBallSource("tube_coral", Items.TUBE_CORAL, 8),
+            new PlantBallSource("horn_coral", Items.HORN_CORAL, 8));
+
+    private static GTRecipeBuilder plantBallVariant(GTRecipeType type, String recipeName, PlantBallSource source,
+                                                    int plantBalls, int circuit) {
+        GTRecipeBuilder builder = type.recipeBuilder(recipeName + "_" + source.id())
+                .inputItems(source.input(), source.itemsPerBall() * plantBalls)
+                .EUt(GTValues.VA[GTValues.EV])
+                .duration(200);
+        if (circuit > 0) {
+            builder.circuitMeta(circuit);
+        }
+        return builder;
     }
 
     private static void addForgingInputBusRecipes(Consumer<FinishedRecipe> provider) {
