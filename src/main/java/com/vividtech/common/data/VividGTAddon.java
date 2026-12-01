@@ -368,9 +368,9 @@ public class VividGTAddon implements IGTAddon {
                 .duration(200)
                 .save(provider);
 
-        // Circuit 0 isolates this from the circuit-1/2/3 polonium/protactinium/neptunium recipes.
+        // Circuit 4 isolates this from the circuit-1/2/3 polonium/protactinium/neptunium recipes.
         type.recipeBuilder("vividtech_matter_reshaping_uranium_235")
-                .circuitMeta(0)
+                .circuitMeta(4)
                 .inputItems(TagPrefix.dust, GTMaterials.Uranium238, 1)
                 .outputItems(TagPrefix.dust, GTMaterials.Uranium235, 1)
                 .EUt(GTValues.VA[GTValues.EV])
@@ -982,7 +982,7 @@ public class VividGTAddon implements IGTAddon {
         // Meat alone is also present in the sterilized growth medium / biohmedium
         // recipes, so without a circuit this recipe can steal those patterns.
         type.recipeBuilder("vividtech_matter_reshaping_agar")
-                .circuitMeta(0)
+                .circuitMeta(1)
                 .inputItems(TagPrefix.dust, GTMaterials.Meat, 1)
                 .outputItems(TagPrefix.dust, GTMaterials.Agar, 1)
                 .EUt(GTValues.VA[GTValues.EV])
