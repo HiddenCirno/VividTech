@@ -334,7 +334,10 @@ public class VividGTAddon implements IGTAddon {
                 .duration(200)
                 .save(provider);
 
+        // Without a circuit this recipe also matches the circuit-1 radium recipe
+        // (both take uraninite dust), so pin it to circuit 32 used by the existing pattern.
         type.recipeBuilder("vividtech_matter_reshaping_uraninite")
+                .circuitMeta(32)
                 .inputItems(TagPrefix.dust, GTMaterials.Uraninite, 1)
                 .outputItems(TagPrefix.dust, GTMaterials.Uranium238, 1)
                 .outputFluids(GTMaterials.Oxygen.getFluid(1000))
@@ -365,7 +368,9 @@ public class VividGTAddon implements IGTAddon {
                 .duration(200)
                 .save(provider);
 
+        // Circuit 0 isolates this from the circuit-1/2/3 polonium/protactinium/neptunium recipes.
         type.recipeBuilder("vividtech_matter_reshaping_uranium_235")
+                .circuitMeta(0)
                 .inputItems(TagPrefix.dust, GTMaterials.Uranium238, 1)
                 .outputItems(TagPrefix.dust, GTMaterials.Uranium235, 1)
                 .EUt(GTValues.VA[GTValues.EV])
