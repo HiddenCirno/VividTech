@@ -834,13 +834,13 @@ public class VividGTAddon implements IGTAddon {
                 .duration(200)
                 .save(provider);
 
-        // 按现有塑料单步配方的元素配平：C20H12O3；氧取整桶 2B。
+        // 按现有塑料单步配方的元素配平：C20H12O3；整体翻倍避免半桶。
         type.recipeBuilder("vividtech_matter_reshaping_polyetheretherketone")
                 .circuitMeta(15)
-                .inputItems(TagPrefix.dust, GTMaterials.Carbon, 20)
-                .inputFluids(GTMaterials.Hydrogen.getFluid(6_000))
-                .inputFluids(GTMaterials.Oxygen.getFluid(2_000))
-                .outputFluids(GTLMaterials.Polyetheretherketone.getFluid(1_000))
+                .inputItems(TagPrefix.dust, GTMaterials.Carbon, 40)
+                .inputFluids(GTMaterials.Hydrogen.getFluid(12_000))
+                .inputFluids(GTMaterials.Oxygen.getFluid(3_000))
+                .outputFluids(GTLMaterials.Polyetheretherketone.getFluid(2_000))
                 .EUt(GTValues.VA[GTValues.EV])
                 .duration(200)
                 .save(provider);
@@ -949,13 +949,13 @@ public class VividGTAddon implements IGTAddon {
                 .duration(200)
                 .save(provider);
 
-        // 乙醇 C2H6O：按整桶取整，输入翻倍。
+        // 乙醇 C2H6O：整体翻倍避免半桶，2B 乙醇。
         type.recipeBuilder("vividtech_matter_reshaping_ethanol")
                 .circuitMeta(18)
                 .inputItems(TagPrefix.dust, GTMaterials.Carbon, 4)
                 .inputFluids(GTMaterials.Hydrogen.getFluid(6_000))
                 .inputFluids(GTMaterials.Oxygen.getFluid(1_000))
-                .outputFluids(GTMaterials.Ethanol.getFluid(1_000))
+                .outputFluids(GTMaterials.Ethanol.getFluid(2_000))
                 .EUt(GTValues.VA[GTValues.EV])
                 .duration(200)
                 .save(provider);
