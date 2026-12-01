@@ -949,6 +949,25 @@ public class VividGTAddon implements IGTAddon {
                 .duration(200)
                 .save(provider);
 
+        // 乙醇 C2H6O：沿用单步配方的半元素配平。
+        type.recipeBuilder("vividtech_matter_reshaping_ethanol")
+                .circuitMeta(18)
+                .inputItems(TagPrefix.dust, GTMaterials.Carbon, 2)
+                .inputFluids(GTMaterials.Hydrogen.getFluid(3_000))
+                .inputFluids(GTMaterials.Oxygen.getFluid(500))
+                .outputFluids(GTMaterials.Ethanol.getFluid(1_000))
+                .EUt(GTValues.VA[GTValues.EV])
+                .duration(200)
+                .save(provider);
+
+        type.recipeBuilder("vividtech_matter_reshaping_absolute_ethanol")
+                .circuitMeta(19)
+                .inputFluids(GTMaterials.Ethanol.getFluid(1_000))
+                .outputFluids(GTLMaterials.AbsoluteEthanol.getFluid(1_000))
+                .EUt(GTValues.VA[GTValues.EV])
+                .duration(200)
+                .save(provider);
+
         type.recipeBuilder("vividtech_matter_reshaping_samarium")
                 .inputItems(TagPrefix.dust, GTLMaterials.SamariumRefinedPowder, 1)
                 .outputItems(TagPrefix.dust, GTMaterials.Samarium, 1)
