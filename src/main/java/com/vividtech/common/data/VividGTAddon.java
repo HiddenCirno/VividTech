@@ -335,9 +335,9 @@ public class VividGTAddon implements IGTAddon {
                 .save(provider);
 
         // Without a circuit this recipe also matches the circuit-1 radium recipe
-        // (both take uraninite dust), so pin it to circuit 32 used by the existing pattern.
+        // (both take uraninite dust), so pin it to circuit 2.
         type.recipeBuilder("vividtech_matter_reshaping_uraninite")
-                .circuitMeta(32)
+                .circuitMeta(2)
                 .inputItems(TagPrefix.dust, GTMaterials.Uraninite, 1)
                 .outputItems(TagPrefix.dust, GTMaterials.Uranium238, 1)
                 .outputFluids(GTMaterials.Oxygen.getFluid(1000))
@@ -979,7 +979,10 @@ public class VividGTAddon implements IGTAddon {
                 .duration(200)
                 .save(provider);
 
+        // Meat alone is also present in the sterilized growth medium / biohmedium
+        // recipes, so without a circuit this recipe can steal those patterns.
         type.recipeBuilder("vividtech_matter_reshaping_agar")
+                .circuitMeta(0)
                 .inputItems(TagPrefix.dust, GTMaterials.Meat, 1)
                 .outputItems(TagPrefix.dust, GTMaterials.Agar, 1)
                 .EUt(GTValues.VA[GTValues.EV])
