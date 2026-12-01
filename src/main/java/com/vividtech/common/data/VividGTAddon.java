@@ -210,14 +210,16 @@ public class VividGTAddon implements IGTAddon {
 
     private static void addCaelumAssemblyFactoryRecipe(Consumer<FinishedRecipe> provider) {
         GTRecipeTypes.ASSEMBLY_LINE_RECIPES.recipeBuilder("caelum_assembly_factory")
-                .inputItems(GTBlocks.CASING_ASSEMBLY_LINE.asStack(64))
+                .inputItems(GTMachines.ASSEMBLY_LINE.asStack(64))
                 .inputItems(AdvancedMultiBlockMachineB.ADVANCED_ASSEMBLY_LINE.asStack(32))
                 .inputItems(AdvancedMultiBlockMachineA.CIRCUIT_ASSEMBLY_LINE.asStack(16))
                 .inputItems(MultiBlockMachineA.COMPONENT_ASSEMBLY_LINE.asStack(4))
                 .inputItems(GTItems.ROBOT_ARM_ZPM, 64)
                 .inputItems(GTItems.ROBOT_ARM_UV, 32)
+                .inputItems(GTItems.ROBOT_ARM_UHV, 16)
                 .inputItems(GTItems.CONVEYOR_MODULE_ZPM, 64)
                 .inputItems(GTItems.CONVEYOR_MODULE_UV, 32)
+                .inputItems(GTItems.CONVEYOR_MODULE_UHV, 16)
                 .inputItems(TagPrefix.plateDouble, GTLMaterials.Orichalcum, 64)
                 .inputItems(CustomTags.UV_CIRCUITS, 64)
                 .inputItems(CustomTags.UHV_CIRCUITS, 32)
