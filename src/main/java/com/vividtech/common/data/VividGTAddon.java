@@ -968,6 +968,15 @@ public class VividGTAddon implements IGTAddon {
                 .duration(200)
                 .save(provider);
 
+        type.recipeBuilder("vividtech_matter_reshaping_netherite_scrap")
+                .circuitMeta(20)
+                .inputItems(Items.ANCIENT_DEBRIS, 1)
+                .inputFluids(GTMaterials.NetherAir.getFluid(1_000))
+                .outputItems(new ItemStack(Items.NETHERITE_SCRAP, 4))
+                .EUt(GTValues.VA[GTValues.EV])
+                .duration(200)
+                .save(provider);
+
         type.recipeBuilder("vividtech_matter_reshaping_samarium")
                 .inputItems(TagPrefix.dust, GTLMaterials.SamariumRefinedPowder, 1)
                 .outputItems(TagPrefix.dust, GTMaterials.Samarium, 1)
