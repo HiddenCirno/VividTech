@@ -334,6 +334,32 @@ public class VividGTAddon implements IGTAddon {
                 .duration(200)
                 .save(provider);
 
+        // Zircon shares the same input for zirconium and hafnium, so keep the
+        // two outputs on different non-zero circuits.
+        type.recipeBuilder("vividtech_matter_reshaping_zirconium")
+                .circuitMeta(1)
+                .inputItems(TagPrefix.dust, GTLMaterials.Zircon, 1)
+                .outputItems(TagPrefix.dust, GTMaterials.Zirconium, 1)
+                .EUt(GTValues.VA[GTValues.EV])
+                .duration(200)
+                .save(provider);
+
+        type.recipeBuilder("vividtech_matter_reshaping_hafnium")
+                .circuitMeta(2)
+                .inputItems(TagPrefix.dust, GTLMaterials.Zircon, 1)
+                .outputItems(TagPrefix.dust, GTMaterials.Hafnium, 1)
+                .EUt(GTValues.VA[GTValues.EV])
+                .duration(200)
+                .save(provider);
+
+        type.recipeBuilder("vividtech_matter_reshaping_germanium")
+                .circuitMeta(1)
+                .inputItems(TagPrefix.dust, GTMaterials.Ash, 1)
+                .outputItems(TagPrefix.dust, GTMaterials.Germanium, 1)
+                .EUt(GTValues.VA[GTValues.EV])
+                .duration(200)
+                .save(provider);
+
         // Without a circuit this recipe also matches the circuit-1 radium recipe
         // (both take uraninite dust), so pin it to circuit 2.
         type.recipeBuilder("vividtech_matter_reshaping_uraninite")
