@@ -26,6 +26,7 @@ import com.gregtechceu.gtceu.api.data.tag.TagPrefix;
 import com.gregtechceu.gtceu.api.machine.MachineDefinition;
 import com.gregtechceu.gtceu.api.recipe.GTRecipeType;
 import com.gregtechceu.gtceu.api.registry.registrate.GTRegistrate;
+import com.gregtechceu.gtceu.common.data.GCyMRecipeTypes;
 import com.gregtechceu.gtceu.common.data.GTBlocks;
 import com.gregtechceu.gtceu.common.data.GTItems;
 import com.gregtechceu.gtceu.common.data.GTMachines;
@@ -78,6 +79,16 @@ public class VividGTAddon implements IGTAddon {
     @Override
     public void initializeAddon() {
         // VividMachines is initialised from the mod constructor, before GTCEu freezes its registries.
+    }
+
+    @Override
+    public void removeRecipes(Consumer<ResourceLocation> consumer) {
+        // The auto-generated hammers take the whole rod tag as input. KubeJS legacy rods are
+        // tag members, so an old pattern that makes a KubeJS long rod could be hijacked by the
+        // GT recipe and output the GT item instead. Remove them and add exact-GT-item versions
+        // below; KubeJS patterns then only match their original KubeJS recipes.
+        consumer.accept(GTCEu.id("hammer_netherite_rod_to_long_rod"));
+        consumer.accept(GTCEu.id("hammer_magnetized_netherite_rod_to_long_rod"));
     }
 
     @Override
@@ -974,6 +985,97 @@ public class VividGTAddon implements IGTAddon {
                 .inputFluids(GTMaterials.NetherAir.getFluid(1_000))
                 .outputItems(new ItemStack(Items.NETHERITE_SCRAP, 4))
                 .EUt(GTValues.VA[GTValues.EV])
+                .duration(200)
+                .save(provider);
+
+        // 1 下界合金碎片 → 1 粗下界合金粉，普通磨粉电压。
+        GTRecipeTypes.MACERATOR_RECIPES.recipeBuilder("vividtech_macerate_netherite_scrap")
+                .inputItems(new ItemStack(Items.NETHERITE_SCRAP, 1))
+                .outputItems(TagPrefix.dust, GTLMaterials.RawNetherite, 1)
+                .EUt(2)
+                .duration(150)
+                .save(provider);
+
+        // 1 粗下界合金粉 + 1 注魔金粉 + 100 mB 下界空气 → 144 mB 液态下界合金。
+        // 10400 K 需要三钛线圈；气态氩作为保护气缩短时长。
+        GCyMRecipeTypes.ALLOY_BLAST_RECIPES.recipeBuilder("vividtech_netherite_from_raw_dust")
+                .circuitMeta(1)
+                .inputItems(TagPrefix.dust, GTLMaterials.RawNetherite, 1)
+                .inputItems(TagPrefix.dust, GTLMaterials.InfusedGold, 1)
+                .inputFluids(GTMaterials.NetherAir.getFluid(100))
+                .outputFluids(GTLMaterials.Netherite.getFluid(144))
+                .EUt(GTValues.VA[GTValues.ZPM])
+                .duration(800)
+                .blastFurnaceTemp(10_400)
+                .save(provider);
+
+        GCyMRecipeTypes.ALLOY_BLAST_RECIPES.recipeBuilder("vividtech_netherite_from_raw_dust_argon")
+                .circuitMeta(2)
+                .inputItems(TagPrefix.dust, GTLMaterials.RawNetherite, 1)
+                .inputItems(TagPrefix.dust, GTLMaterials.InfusedGold, 1)
+                .inputFluids(GTMaterials.NetherAir.getFluid(100))
+                .inputFluids(GTMaterials.Argon.getFluid(50))
+                .outputFluids(GTLMaterials.Netherite.getFluid(144))
+                .EUt(GTValues.VA[GTValues.ZPM])
+                .duration(536)
+                .blastFurnaceTemp(10_400)
+                .save(provider);
+
+        // 磁化：输入使用精确的 GT 形态，避免与 KubeJS 的旧磁化杆配方竞争。
+        GTRecipeTypes.POLARIZER_RECIPES.recipeBuilder("vividtech_polarize_netherite_ingot")
+                .inputItems(TagPrefix.ingot, GTLMaterials.Netherite, 1)
+                .outputItems(TagPrefix.ingot, GTLMaterials.MagnetizedNetherite, 1)
+                .EUt(GTValues.VA[GTValues.UHV])
+                .duration(200)
+                .save(provider);
+
+        GTRecipeTypes.POLARIZER_RECIPES.recipeBuilder("vividtech_polarize_netherite_plate")
+                .inputItems(TagPrefix.plate, GTLMaterials.Netherite, 1)
+                .outputItems(TagPrefix.plate, GTLMaterials.MagnetizedNetherite, 1)
+                .EUt(GTValues.VA[GTValues.UHV])
+                .duration(200)
+                .save(provider);
+
+        GTRecipeTypes.POLARIZER_RECIPES.recipeBuilder("vividtech_polarize_netherite_rod")
+                .inputItems(ChemicalHelper.get(TagPrefix.rod, GTLMaterials.Netherite))
+                .outputItems(TagPrefix.rod, GTLMaterials.MagnetizedNetherite, 1)
+                .EUt(GTValues.VA[GTValues.UHV])
+                .duration(200)
+                .save(provider);
+
+        GTRecipeTypes.POLARIZER_RECIPES.recipeBuilder("vividtech_polarize_netherite_long_rod")
+                .inputItems(ChemicalHelper.get(TagPrefix.rodLong, GTLMaterials.Netherite))
+                .outputItems(TagPrefix.rodLong, GTLMaterials.MagnetizedNetherite, 1)
+                .EUt(GTValues.VA[GTValues.UHV])
+                .duration(400)
+                .save(provider);
+
+        GTRecipeTypes.POLARIZER_RECIPES.recipeBuilder("vividtech_polarize_netherite_bolt")
+                .inputItems(TagPrefix.bolt, GTLMaterials.Netherite, 1)
+                .outputItems(TagPrefix.bolt, GTLMaterials.MagnetizedNetherite, 1)
+                .EUt(GTValues.VA[GTValues.UHV])
+                .duration(100)
+                .save(provider);
+
+        GTRecipeTypes.POLARIZER_RECIPES.recipeBuilder("vividtech_polarize_netherite_screw")
+                .inputItems(TagPrefix.screw, GTLMaterials.Netherite, 1)
+                .outputItems(TagPrefix.screw, GTLMaterials.MagnetizedNetherite, 1)
+                .EUt(GTValues.VA[GTValues.UHV])
+                .duration(100)
+                .save(provider);
+
+        // Exact-GT-item replacements for the two removed tag-based auto recipes.
+        GTRecipeTypes.FORGE_HAMMER_RECIPES.recipeBuilder("vividtech_netherite_long_rod_from_rods")
+                .inputItems(ChemicalHelper.get(TagPrefix.rod, GTLMaterials.Netherite), 2)
+                .outputItems(TagPrefix.rodLong, GTLMaterials.Netherite, 1)
+                .EUt(30)
+                .duration(200)
+                .save(provider);
+
+        GTRecipeTypes.FORGE_HAMMER_RECIPES.recipeBuilder("vividtech_magnetized_netherite_long_rod_from_rods")
+                .inputItems(ChemicalHelper.get(TagPrefix.rod, GTLMaterials.MagnetizedNetherite), 2)
+                .outputItems(TagPrefix.rodLong, GTLMaterials.MagnetizedNetherite, 1)
+                .EUt(30)
                 .duration(200)
                 .save(provider);
 
