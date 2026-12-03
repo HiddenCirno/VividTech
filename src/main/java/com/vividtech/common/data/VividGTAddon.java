@@ -6,6 +6,7 @@ import com.vividtech.common.recipe.condition.AvaritiaPersonalDimensionCondition;
 
 import com.hepdd.gtmthings.data.CustomItems;
 
+import org.gtlcore.gtlcore.common.data.GTLBlocks;
 import org.gtlcore.gtlcore.common.data.GTLItems;
 import org.gtlcore.gtlcore.common.data.GTLMachines;
 import org.gtlcore.gtlcore.common.data.GTLMaterials;
@@ -32,6 +33,7 @@ import com.gregtechceu.gtceu.common.data.GTItems;
 import com.gregtechceu.gtceu.common.data.GTMachines;
 import com.gregtechceu.gtceu.common.data.GTMaterials;
 import com.gregtechceu.gtceu.common.data.GTRecipeTypes;
+import com.gregtechceu.gtceu.common.data.machines.GTResearchMachines;
 import com.gregtechceu.gtceu.common.item.IntCircuitBehaviour;
 import com.gregtechceu.gtceu.data.recipe.CustomTags;
 import com.gregtechceu.gtceu.data.recipe.VanillaRecipeHelper;
@@ -206,6 +208,31 @@ public class VividGTAddon implements IGTAddon {
         addElectricNeutronActivatorRecipe(provider);
         addCelestialAssemblyPlantRecipe(provider);
         addCaelumAssemblyFactoryRecipe(provider);
+        addSpaceElevatorMainframeRecipe(provider);
+    }
+
+    private static void addSpaceElevatorMainframeRecipe(Consumer<FinishedRecipe> provider) {
+        GTRecipeTypes.ASSEMBLY_LINE_RECIPES.recipeBuilder("space_elevator_mainframe")
+                .inputItems(GTLBlocks.SPACE_ELEVATOR_MECHANICAL_CASING.asStack(16))
+                .inputItems(GTItems.EMITTER_UV, 4)
+                .inputItems(GTItems.SENSOR_UV, 4)
+                .inputItems(TagPrefix.wireFine, GTMaterials.EnrichedNaquadahTriniumEuropiumDuranide, 64)
+                .inputItems(CustomTags.UV_CIRCUITS, 8)
+                .inputItems(CustomTags.UHV_CIRCUITS, 4)
+                .inputItems(TagPrefix.plateDouble, GTLMaterials.Pikyonium, 8)
+                .inputItems(TagPrefix.plateDouble, GTMaterials.RutheniumTriniumAmericiumNeutronate, 8)
+                .inputFluids(GTMaterials.SolderingAlloy.getFluid(2880))
+                .inputFluids(GTLMaterials.ArtheriumSn.getFluid(2880))
+                .inputFluids(GTMaterials.Naquadria.getFluid(1440))
+                .outputItems(VividMachines.SPACE_ELEVATOR_MAINFRAME.asStack())
+                .stationResearch(b -> b.researchId("vividtech_space_elevator_mainframe")
+                        .researchStack(GTResearchMachines.HPCA_ADVANCED_COMPUTATION_COMPONENT.asStack())
+                        .dataStack(GTItems.TOOL_DATA_MODULE.asStack())
+                        .EUt(VA[GTValues.UHV])
+                        .CWUt(256, 256_000))
+                .duration(600)
+                .EUt(VA[GTValues.UHV])
+                .save(provider);
     }
 
     private static void addCaelumAssemblyFactoryRecipe(Consumer<FinishedRecipe> provider) {
@@ -327,6 +354,7 @@ public class VividGTAddon implements IGTAddon {
         var type = VividRecipeTypes.MATTER_RESHAPING_RECIPES;
 
         type.recipeBuilder("vividtech_matter_reshaping_platinum_group")
+                .circuitMeta(11)
                 .inputItems(TagPrefix.dust, GTMaterials.Platinum, 4)
                 .inputItems(TagPrefix.dust, GTMaterials.Iron, 2)
                 .inputFluids(GTMaterials.Hydrogen.getFluid(8000))
@@ -577,6 +605,14 @@ public class VividGTAddon implements IGTAddon {
                 .duration(200)
                 .save(provider);
 
+        type.recipeBuilder("vividtech_matter_reshaping_monazite_promethium")
+                .circuitMeta(15)
+                .inputItems(TagPrefix.dust, GTMaterials.Monazite, 1)
+                .outputItems(TagPrefix.dust, GTMaterials.Promethium, 1)
+                .EUt(GTValues.VA[GTValues.EV])
+                .duration(200)
+                .save(provider);
+
         type.recipeBuilder("vividtech_matter_reshaping_potassium_iodide")
                 .circuitMeta(6)
                 .inputItems(TagPrefix.dust, GTMaterials.Potassium, 1)
@@ -637,6 +673,7 @@ public class VividGTAddon implements IGTAddon {
                 .save(provider);
 
         type.recipeBuilder("vividtech_matter_reshaping_sulfuric_acid")
+                .circuitMeta(4)
                 .inputItems(TagPrefix.dust, GTMaterials.Sulfur, 1)
                 .inputFluids(GTMaterials.DistilledWater.getFluid(4000))
                 .outputFluids(GTMaterials.SulfuricAcid.getFluid(1000))
@@ -654,6 +691,7 @@ public class VividGTAddon implements IGTAddon {
                 .save(provider);
 
         type.recipeBuilder("vividtech_matter_reshaping_iron_iii_chloride")
+                .circuitMeta(1)
                 .inputItems(TagPrefix.dust, GTMaterials.Iron, 2)
                 .inputFluids(GTMaterials.Chlorine.getFluid(3000))
                 .outputFluids(GTMaterials.Iron3Chloride.getFluid(2000))
@@ -671,6 +709,7 @@ public class VividGTAddon implements IGTAddon {
                 .save(provider);
 
         type.recipeBuilder("vividtech_matter_reshaping_ptfe")
+                .circuitMeta(10)
                 .inputItems(TagPrefix.dust, GTMaterials.Carbon, 2)
                 .inputFluids(GTMaterials.Fluorine.getFluid(2000))
                 .outputFluids(GTMaterials.Polytetrafluoroethylene.getFluid(1000))
@@ -879,6 +918,7 @@ public class VividGTAddon implements IGTAddon {
         }
 
         type.recipeBuilder("vividtech_matter_reshaping_sterilized_growth_medium")
+                .circuitMeta(5)
                 .inputItems(TagPrefix.dust, GTMaterials.Meat, 8)
                 .inputItems(TagPrefix.dust, GTMaterials.Salt, 4)
                 .inputItems(TagPrefix.dust, GTMaterials.Calcium, 4)
@@ -1089,6 +1129,7 @@ public class VividGTAddon implements IGTAddon {
                 .save(provider);
 
         type.recipeBuilder("vividtech_matter_reshaping_trinium")
+                .circuitMeta(2)
                 .inputItems(TagPrefix.dust, GTMaterials.NaquadahEnriched, 16)
                 .outputItems(TagPrefix.dust, GTMaterials.Trinium, 2)
                 .EUt(GTValues.VA[GTValues.EV])
@@ -1096,6 +1137,7 @@ public class VividGTAddon implements IGTAddon {
                 .save(provider);
 
         type.recipeBuilder("vividtech_matter_reshaping_fluoroantimonic_acid")
+                .circuitMeta(7)
                 .inputItems(TagPrefix.dust, GTMaterials.Antimony, 2)
                 .inputFluids(GTMaterials.Hydrogen.getFluid(2000))
                 .inputFluids(GTMaterials.Fluorine.getFluid(7000))
@@ -1129,6 +1171,7 @@ public class VividGTAddon implements IGTAddon {
                 .save(provider);
 
         type.recipeBuilder("vividtech_matter_reshaping_naquadria")
+                .circuitMeta(12)
                 .inputItems(TagPrefix.dust, GTMaterials.NaquadriaSulfate, 1)
                 .inputFluids(GTMaterials.Hydrogen.getFluid(2000))
                 .outputItems(TagPrefix.dust, GTMaterials.Naquadria, 1)
@@ -1143,6 +1186,167 @@ public class VividGTAddon implements IGTAddon {
                 .circuitMeta(1)
                 .inputItems(TagPrefix.dust, GTMaterials.Meat, 1)
                 .outputItems(TagPrefix.dust, GTMaterials.Agar, 1)
+                .EUt(GTValues.VA[GTValues.EV])
+                .duration(200)
+                .save(provider);
+
+        // Zr2 Fe8 Bi24 Si30 Te36 + O32B -> 64 Magneto Resonatic dust.
+        // No other matter-reshaping recipe uses this combination of inputs, so no circuit is needed.
+        type.recipeBuilder("vividtech_matter_reshaping_magneto_resonatic")
+                .circuitMeta(3)
+                .inputItems(TagPrefix.dust, GTMaterials.Zirconium, 2)
+                .inputItems(TagPrefix.dust, GTMaterials.Iron, 8)
+                .inputItems(TagPrefix.dust, GTMaterials.Bismuth, 24)
+                .inputItems(TagPrefix.dust, GTMaterials.Silicon, 30)
+                .inputItems(TagPrefix.dust, GTMaterials.Tellurium, 36)
+                .inputItems(TagPrefix.plateDouble, GTLMaterials.FluxedElectrum, 8)
+                .inputFluids(GTMaterials.Oxygen.getFluid(32_000))
+                .outputItems(TagPrefix.dust, GTLMaterials.MagnetoResonatic, 64)
+                .EUt(GTValues.VA[GTValues.EV])
+                .duration(200)
+                .save(provider);
+
+        // Molybdenite is unique to this recipe in the matter-reshaping type, so no circuit is needed.
+        type.recipeBuilder("vividtech_matter_reshaping_rhenium")
+                .inputItems(TagPrefix.dust, GTMaterials.Molybdenite, 1)
+                .outputItems(TagPrefix.dust, GTMaterials.Rhenium, 1)
+                .EUt(GTValues.VA[GTValues.EV])
+                .duration(200)
+                .save(provider);
+
+        // [8]cycloparaphenylene, C48H32, one ring per 1000 mB.
+        type.recipeBuilder("vividtech_matter_reshaping_cycloparaphenylene")
+                .circuitMeta(20)
+                .inputItems(TagPrefix.dust, GTMaterials.Carbon, 48)
+                .inputFluids(GTMaterials.Hydrogen.getFluid(32_000))
+                .outputFluids(GTLMaterials.Cycloparaphenylene.getFluid(1_000))
+                .EUt(GTValues.VA[GTValues.EV])
+                .duration(200)
+                .save(provider);
+
+        // C60H12N12: keep the fullerene C60 cage and add 12 H + 12 N.
+        type.recipeBuilder("vividtech_matter_reshaping_azafullerene")
+                .circuitMeta(19)
+                .inputItems(TagPrefix.dust, GTLMaterials.Fullerene, 1)
+                .inputFluids(GTMaterials.Hydrogen.getFluid(12_000))
+                .inputFluids(GTMaterials.Nitrogen.getFluid(12_000))
+                .outputFluids(GTLMaterials.Azafullerene.getFluid(1_000))
+                .EUt(GTValues.VA[GTValues.EV])
+                .duration(200)
+                .save(provider);
+
+        // CL-20 / HNIW: C6H6N12O12, one formula unit per dust.
+        type.recipeBuilder("vividtech_matter_reshaping_hexanitrohexaaxaisowurtzitane")
+                .circuitMeta(21)
+                .inputItems(TagPrefix.dust, GTMaterials.Carbon, 6)
+                .inputFluids(GTMaterials.Hydrogen.getFluid(6_000))
+                .inputFluids(GTMaterials.Nitrogen.getFluid(12_000))
+                .inputFluids(GTMaterials.Oxygen.getFluid(12_000))
+                .outputItems(TagPrefix.dust, GTLMaterials.Hexanitrohexaaxaisowurtzitane, 1)
+                .EUt(GTValues.VA[GTValues.EV])
+                .duration(200)
+                .save(provider);
+
+        // Hexamethylenetetramine, C6H12N4.
+        type.recipeBuilder("vividtech_matter_reshaping_hexamethylenetetramine")
+                .circuitMeta(13)
+                .inputItems(TagPrefix.dust, GTMaterials.Carbon, 6)
+                .inputFluids(GTMaterials.Hydrogen.getFluid(12_000))
+                .inputFluids(GTMaterials.Nitrogen.getFluid(4_000))
+                .outputItems(TagPrefix.dust, GTLMaterials.Hexamethylenetetramine, 1)
+                .EUt(GTValues.VA[GTValues.EV])
+                .duration(200)
+                .save(provider);
+
+        // Nitric acid -> fuming nitric acid; its own circuit keeps future recipes from stealing it.
+        type.recipeBuilder("vividtech_matter_reshaping_fuming_nitric_acid")
+                .circuitMeta(22)
+                .inputFluids(GTMaterials.NitricAcid.getFluid(1_000))
+                .outputFluids(GTLMaterials.FumingNitricAcid.getFluid(1_000))
+                .EUt(GTValues.VA[GTValues.EV])
+                .duration(200)
+                .save(provider);
+
+        // Both reactions take the same Actinium dust, so keep them on distinct circuits.
+        type.recipeBuilder("vividtech_matter_reshaping_francium")
+                .circuitMeta(21)
+                .inputItems(TagPrefix.dust, GTMaterials.Actinium, 1)
+                .outputItems(TagPrefix.dust, GTMaterials.Francium, 1)
+                .EUt(GTValues.VA[GTValues.EV])
+                .duration(200)
+                .save(provider);
+
+        type.recipeBuilder("vividtech_matter_reshaping_rutherfordium")
+                .circuitMeta(22)
+                .inputItems(TagPrefix.dust, GTMaterials.Actinium, 1)
+                .outputItems(TagPrefix.dust, GTMaterials.Rutherfordium, 1)
+                .EUt(GTValues.VA[GTValues.EV])
+                .duration(200)
+                .save(provider);
+
+        // Vanilla water shortcut for the 16 purified-water grades. Fluid matching is
+        // "at least this much", so every grade needs its own circuit to avoid the 1B
+        // recipe swallowing higher-grade inputs.
+        Material[] purifiedWater = {
+                GTLMaterials.GradePurifiedWater1, GTLMaterials.GradePurifiedWater2,
+                GTLMaterials.GradePurifiedWater3, GTLMaterials.GradePurifiedWater4,
+                GTLMaterials.GradePurifiedWater5, GTLMaterials.GradePurifiedWater6,
+                GTLMaterials.GradePurifiedWater7, GTLMaterials.GradePurifiedWater8,
+                GTLMaterials.GradePurifiedWater9, GTLMaterials.GradePurifiedWater10,
+                GTLMaterials.GradePurifiedWater11, GTLMaterials.GradePurifiedWater12,
+                GTLMaterials.GradePurifiedWater13, GTLMaterials.GradePurifiedWater14,
+                GTLMaterials.GradePurifiedWater15, GTLMaterials.GradePurifiedWater16
+        };
+        for (int grade = 1; grade <= purifiedWater.length; grade++) {
+            type.recipeBuilder("vividtech_matter_reshaping_grade_" + grade + "_purified_water")
+                    .circuitMeta(grade)
+                    .inputFluids(GTMaterials.Water.getFluid(grade * 1000))
+                    .outputFluids(purifiedWater[grade - 1].getFluid(1000))
+                    .EUt(GTValues.VA[GTValues.EV])
+                    .duration(200)
+                    .save(provider);
+        }
+
+        type.recipeBuilder("vividtech_matter_reshaping_photoresist")
+                .circuitMeta(23)
+                .inputItems(TagPrefix.dust, GTMaterials.Carbon, 13)
+                .inputItems(TagPrefix.dust, GTMaterials.Titanium, 1)
+                .inputFluids(GTMaterials.HydrochloricAcid.getFluid(4000))
+                .inputFluids(GTMaterials.DistilledWater.getFluid(6000))
+                .outputFluids(GTMaterials.Oxygen.getFluid(2000))
+                .outputFluids(GTLMaterials.Photoresist.getFluid(1000))
+                .EUt(GTValues.VA[GTValues.EV])
+                .duration(200)
+                .save(provider);
+
+        type.recipeBuilder("vividtech_matter_reshaping_fullerene")
+                .circuitMeta(24)
+                .inputItems(TagPrefix.dust, GTMaterials.Carbon, 60)
+                .outputItems(TagPrefix.dust, GTLMaterials.Fullerene, 1)
+                .EUt(GTValues.VA[GTValues.EV])
+                .duration(200)
+                .save(provider);
+
+        // C14H10N2O2: one PPTA repeat unit, 1000 mB liquid crystal kevlar.
+        type.recipeBuilder("vividtech_matter_reshaping_liquid_crystal_kevlar")
+                .circuitMeta(25)
+                .inputItems(TagPrefix.dust, GTMaterials.Carbon, 14)
+                .inputFluids(GTMaterials.Hydrogen.getFluid(10_000))
+                .inputFluids(GTMaterials.Nitrogen.getFluid(2_000))
+                .inputFluids(GTMaterials.Oxygen.getFluid(2_000))
+                .outputFluids(GTLMaterials.LiquidCrystalKevlar.getFluid(1_000))
+                .EUt(GTValues.VA[GTValues.EV])
+                .duration(200)
+                .save(provider);
+
+        // C88H86N10O22 (one recipe-scale polyurethane resin oligomer), 1000 mB.
+        type.recipeBuilder("vividtech_matter_reshaping_polyurethane_resin")
+                .circuitMeta(26)
+                .inputItems(TagPrefix.dust, GTMaterials.Carbon, 88)
+                .inputFluids(GTMaterials.Hydrogen.getFluid(86_000))
+                .inputFluids(GTMaterials.Nitrogen.getFluid(10_000))
+                .inputFluids(GTMaterials.Oxygen.getFluid(22_000))
+                .outputFluids(GTLMaterials.PolyurethaneResin.getFluid(1_000))
                 .EUt(GTValues.VA[GTValues.EV])
                 .duration(200)
                 .save(provider);

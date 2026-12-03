@@ -5,6 +5,7 @@ import com.vividtech.client.renderer.machine.CreativeSteamInputHatchRenderer;
 import com.vividtech.client.renderer.machine.CreativeWirelessGridRenderer;
 import com.vividtech.client.renderer.machine.DreamElevatorRenderer;
 import com.vividtech.client.renderer.machine.MEUltimateExtendedPatternBufferRenderer;
+import com.vividtech.client.renderer.machine.SpaceElevatorMainframeRenderer;
 import com.vividtech.client.renderer.machine.SubsystemHatchRenderer;
 import com.vividtech.common.data.machines.structure.CelestialAssemblyPlantStructure;
 import com.vividtech.common.data.machines.structure.DreamElevatorStructure;
@@ -21,6 +22,7 @@ import com.vividtech.common.machine.multiblock.part.DreamElevatorExtremePressure
 import com.vividtech.common.machine.multiblock.part.DreamElevatorGravitySubsystemMachine;
 import com.vividtech.common.machine.multiblock.part.ForgingInputBusPartMachine;
 import com.vividtech.common.machine.multiblock.part.MEUltimateExtendedPatternBufferPartMachine;
+import com.vividtech.common.machine.multiblock.part.SpaceElevatorMainframePartMachine;
 import com.vividtech.common.machine.multiblock.electric.AdvancedSlaughterhouseMachine;
 import com.vividtech.common.machine.multiblock.electric.AtomicReconstructorMachine;
 import com.vividtech.common.machine.multiblock.electric.AtmosphericCollectionUnitMachine;
@@ -1137,6 +1139,21 @@ public class VividMachines {
             .tooltipBuilder(VIVID_ADD)
             .register();
 
+    /**
+     * 太空电梯中央控制主机。没有注册任何 {@link PartAbility}；太空电梯结构在加载完成时
+     * 由 {@link SpaceElevatorMainframeStructure} 单独放行，因此其他多方块无法使用它。
+     */
+    public static final MachineDefinition SPACE_ELEVATOR_MAINFRAME = REGISTRATE
+            .machine("space_elevator_mainframe", SpaceElevatorMainframePartMachine::new)
+            .tier(GTValues.UHV)
+            .rotationState(RotationState.ALL)
+            .renderer(SpaceElevatorMainframeRenderer::new)
+            .langValue("Space Elevator Central Control Mainframe")
+            .tooltips(Component.translatable("vividtech.machine.space_elevator_mainframe.tooltip.0"),
+                    Component.translatable("vividtech.machine.space_elevator_mainframe.tooltip.1"))
+            .tooltipBuilder(VIVID_ADD)
+            .register();
+
     static {
         // 电力中子活化器属于“潜能无限”标签页。
         REGISTRATE.creativeModeTab(() -> POTENTIAL_TAB);
@@ -1327,7 +1344,8 @@ public class VividMachines {
 
     /**
      * “苍穹”先进自动组装工厂的 B 位：洁净不锈钢机械方块。
-     * 不强制维护仓；能源仓 0~16 个，激光靶仓 0~4 个，可选并行控制仓与输入输出仓。
+     * 必须维护仓；能源仓 0~16 个，激光靶仓 0~4 个，数据访问仓/光学数据靶仓 0~1 个，
+     * 可选并行控制仓与输入输出仓。
      */
     private static TraceabilityPredicate caelumAssemblyFactoryCasing() {
         TraceabilityPredicate casing = Predicates.blocks(GTBlocks.CASING_STAINLESS_CLEAN.get())
@@ -1335,6 +1353,7 @@ public class VividMachines {
                         .setMaxGlobalLimited(16).setPreviewCount(1))
                 .or(Predicates.abilities(PartAbility.INPUT_LASER)
                         .setMaxGlobalLimited(4).setPreviewCount(1))
+                .or(Predicates.abilities(PartAbility.MAINTENANCE).setExactLimit(1))
                 .or(Predicates.abilities(PartAbility.PARALLEL_HATCH).setMaxGlobalLimited(1))
                 .or(Predicates.abilities(PartAbility.IMPORT_ITEMS).setPreviewCount(1))
                 .or(Predicates.abilities(PartAbility.EXPORT_ITEMS).setPreviewCount(1))
@@ -1342,7 +1361,7 @@ public class VividMachines {
                 .or(Predicates.abilities(PartAbility.EXPORT_FLUIDS).setPreviewCount(1));
         if (ConfigHolder.INSTANCE.machines.enableResearch) {
             return casing.or(Predicates.abilities(PartAbility.DATA_ACCESS, PartAbility.OPTICAL_DATA_RECEPTION)
-                    .setExactLimit(1));
+                    .setMaxGlobalLimited(1).setPreviewCount(1));
         }
         return casing;
     }

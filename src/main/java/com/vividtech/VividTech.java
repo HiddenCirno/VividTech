@@ -1,5 +1,6 @@
 package com.vividtech;
 
+import com.vividtech.common.data.SpaceElevatorMainframeStructure;
 import com.vividtech.common.data.VividCovers;
 import com.vividtech.common.data.VividMachines;
 import com.vividtech.common.data.VividRecipeConditions;
@@ -18,6 +19,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.fml.common.Mod;
+import net.minecraftforge.fml.event.lifecycle.FMLLoadCompleteEvent;
 import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
 
 @Mod(VividTech.MOD_ID)
@@ -35,6 +37,11 @@ public class VividTech {
         eventBus.addGenericListener(MachineDefinition.class, this::registerMachines);
         eventBus.addGenericListener(CoverDefinition.class, this::registerCovers);
         eventBus.addGenericListener(RecipeConditionType.class, this::registerRecipeConditions);
+        eventBus.addListener(this::loadComplete);
+    }
+
+    private void loadComplete(FMLLoadCompleteEvent event) {
+        event.enqueueWork(SpaceElevatorMainframeStructure::patch);
     }
 
     private void registerRecipeTypes(GTCEuAPI.RegisterEvent<ResourceLocation, GTRecipeType> event) {
