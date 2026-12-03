@@ -83,6 +83,27 @@ public class VividRecipeTypes {
             .setProgressBar(GuiTextures.PROGRESS_BAR_ARROW, LEFT_TO_RIGHT)
             .setSound(GTSoundEntries.CHEMICAL);
 
+    /** 精密光子操控者：光子操控配方类型。 */
+    public static final GTRecipeType PHOTON_MANIPULATION_RECIPES = GTRecipeTypes.register("photon_manipulation",
+            GTRecipeTypes.MULTIBLOCK)
+            .setEUIO(IO.IN)
+            .setMaxTooltips(4)
+            .setMaxIOSize(9, 4, 2, 0)
+            .setProgressBar(GuiTextures.PROGRESS_BAR_ARROW, LEFT_TO_RIGHT)
+            .setSound(GTSoundEntries.ARC);
+
+    /**
+     * 亚原子重组：超能物质重组仪的第二个配方类型。
+     * 具体配方尚未确定，先注册类型占位。
+     */
+    public static final GTRecipeType SUBATOMIC_REASSEMBLY_RECIPES = GTRecipeTypes.register("subatomic_reassembly",
+            GTRecipeTypes.MULTIBLOCK)
+            .setEUIO(IO.IN)
+            .setMaxTooltips(4)
+            .setMaxIOSize(9, 9, 6, 6)
+            .setProgressBar(GuiTextures.PROGRESS_BAR_ARROW, LEFT_TO_RIGHT)
+            .setSound(GTSoundEntries.ARC);
+
     /**
      * 大气捕集：无物品/流体输入，只按当前维度输出对应的空气。
      * 图标使用大气捕集单元主机方块；维度由配方条件在 EMI 中显示。

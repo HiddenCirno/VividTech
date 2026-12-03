@@ -10,7 +10,9 @@ import com.vividtech.client.renderer.machine.SubsystemHatchRenderer;
 import com.vividtech.common.data.machines.structure.CelestialAssemblyPlantStructure;
 import com.vividtech.common.data.machines.structure.DreamElevatorStructure;
 import com.vividtech.common.data.machines.structure.EyeOfWoodStructure;
+import com.vividtech.common.data.machines.structure.PrecisionPhotonManipulatorStructure;
 import com.vividtech.common.data.machines.structure.SteamProcessingModuleStructure;
+import com.vividtech.common.data.machines.structure.SuperenergyMatterReassemblerStructure;
 import com.vividtech.common.machine.CreativeWirelessGridEnergyWellMachine;
 import com.vividtech.common.machine.generator.CompressedMagicEnergyMachine;
 import com.vividtech.common.machine.multiblock.noenergy.EyeOfWoodMachine;
@@ -39,12 +41,14 @@ import com.vividtech.common.machine.multiblock.steam.SteamProcessingModuleMachin
 import com.vividtech.common.machine.multiblock.steam.SteamStratumDrillingModuleMachine;
 import com.vividtech.common.machine.multiblock.steam.SteamStratumMiningModuleMachine;
 
+import org.gtlcore.gtlcore.GTLCore;
 import org.gtlcore.gtlcore.api.pattern.GTLPredicates;
 import org.gtlcore.gtlcore.common.data.GTLBlocks;
 import org.gtlcore.gtlcore.common.data.GTLMachines;
 import org.gtlcore.gtlcore.common.data.GTLRecipeTypes;
 import org.gtlcore.gtlcore.common.data.machines.structure.MultiBlockMachineAStructureA;
 import org.gtlcore.gtlcore.common.machine.generator.MagicEnergyMachine;
+import org.gtlcore.gtlcore.common.machine.multiblock.electric.WorkableElectricParallelHatchMultipleRecipesMachine;
 import org.gtlcore.gtlcore.utils.Registries;
 
 import com.gregtechceu.gtceu.GTCEu;
@@ -1018,6 +1022,85 @@ public class VividMachines {
         }
         return tooltips;
     }
+
+    /**
+     * 精密光子操控者：光子操控 / 激光蚀刻机 / 精密激光蚀刻。
+     * 安装并行控制仓后跨配方并行；激光靶仓提供最大能量输入。
+     */
+    public static final MultiblockMachineDefinition PRECISION_PHOTON_MANIPULATOR = REGISTRATE
+            .multiblock("precision_photon_manipulator", WorkableElectricParallelHatchMultipleRecipesMachine::new)
+            .langValue("Precision Photon Manipulator")
+            .rotationState(RotationState.ALL)
+            .allowExtendedFacing(false)
+            .recipeType(VividRecipeTypes.PHOTON_MANIPULATION_RECIPES)
+            .recipeType(GTRecipeTypes.LASER_ENGRAVER_RECIPES)
+            .recipeType(GTLRecipeTypes.PRECISION_LASER_ENGRAVER_RECIPES)
+            .tooltips(Component.translatable("vividtech.machine.precision_photon_manipulator.tooltip.0"))
+            .tooltips(Component.translatable("vividtech.machine.precision_photon_manipulator.tooltip.1"))
+            .tooltips(Component.translatable("vividtech.machine.precision_photon_manipulator.tooltip.2"))
+            .tooltips(Component.translatable("vividtech.machine.precision_photon_manipulator.tooltip.3"))
+            .tooltips(Component.translatable("vividtech.machine.precision_photon_manipulator.tooltip.4"))
+            .tooltips(Component.translatable("gtceu.machine.available_recipe_map_3.tooltip",
+                    Component.translatable("gtceu.photon_manipulation"),
+                    Component.translatable("gtceu.laser_engraver"),
+                    Component.translatable("gtceu.precision_laser_engraver")))
+            .tooltipBuilder(VIVID_ADD)
+            .appearanceBlock(GTLBlocks.IRIDIUM_CASING)
+            .pattern(definition -> PrecisionPhotonManipulatorStructure.PRECISION_PHOTON_MANIPULATOR
+                    .where("~", Predicates.controller(Predicates.blocks(definition.get())))
+                    .where("A", Predicates.blocks(GTLBlocks.IRIDIUM_CASING.get())
+                            .or(Predicates.autoAbilities(definition.getRecipeTypes()))
+                            .or(Predicates.abilities(PartAbility.INPUT_LASER).setMaxGlobalLimited(1))
+                            .or(Predicates.abilities(PartAbility.PARALLEL_HATCH).setMaxGlobalLimited(1))
+                            .or(Predicates.abilities(PartAbility.MAINTENANCE).setExactLimit(1)))
+                    .where("C", Predicates.blocks(GTBlocks.HIGH_POWER_CASING.get()))
+                    .where("D", Predicates.blocks(Registries.getBlock("gtceu:sterilizing_filter_casing")))
+                    .where("E", Predicates.blocks(Registries.getBlock("gtceu:neutronium_frame")))
+                    .where("F", Predicates.blocks(Registries.getBlock("gtceu:fusion_glass")))
+                    .where("G", Predicates.blocks(Registries.getBlock("gtlcore:dimension_injection_casing")))
+                    .where(" ", Predicates.any())
+                    .build())
+            .workableCasingRenderer(GTLCore.id("block/casings/iridium_casing"),
+                    GTCEu.id("block/multiblock/fusion_reactor"))
+            .register();
+
+    /**
+     * 超能物质重组仪：物质重塑 / 亚原子重组。
+     * 亚原子重组的具体配方尚未确定，当前只注册配方类型占位。
+     */
+    public static final MultiblockMachineDefinition SUPERENERGY_MATTER_REASSEMBLER = REGISTRATE
+            .multiblock("superenergy_matter_reassembler", WorkableElectricParallelHatchMultipleRecipesMachine::new)
+            .langValue("Superenergy Matter Reassembler")
+            .rotationState(RotationState.ALL)
+            .allowExtendedFacing(false)
+            .recipeType(VividRecipeTypes.MATTER_RESHAPING_RECIPES)
+            .recipeType(VividRecipeTypes.SUBATOMIC_REASSEMBLY_RECIPES)
+            .tooltips(Component.translatable("vividtech.machine.superenergy_matter_reassembler.tooltip.0"))
+            .tooltips(Component.translatable("vividtech.machine.superenergy_matter_reassembler.tooltip.1"))
+            .tooltips(Component.translatable("vividtech.machine.superenergy_matter_reassembler.tooltip.2"))
+            .tooltips(Component.translatable("vividtech.machine.superenergy_matter_reassembler.tooltip.3"))
+            .tooltips(Component.translatable("vividtech.machine.superenergy_matter_reassembler.tooltip.4"))
+            .tooltips(Component.translatable("gtceu.machine.available_recipe_map_2.tooltip",
+                    Component.translatable("gtceu.matter_reshaping"),
+                    Component.translatable("gtceu.subatomic_reassembly")))
+            .tooltipBuilder(VIVID_ADD)
+            .appearanceBlock(GTLBlocks.IRIDIUM_CASING)
+            .pattern(definition -> SuperenergyMatterReassemblerStructure.SUPERENERGY_MATTER_REASSEMBLER
+                    .where("~", Predicates.controller(Predicates.blocks(definition.get())))
+                    .where("A", Predicates.blocks(GTLBlocks.IRIDIUM_CASING.get())
+                            .or(Predicates.autoAbilities(definition.getRecipeTypes()))
+                            .or(Predicates.abilities(PartAbility.INPUT_LASER).setMaxGlobalLimited(1))
+                            .or(Predicates.abilities(PartAbility.PARALLEL_HATCH).setMaxGlobalLimited(1))
+                            .or(Predicates.abilities(PartAbility.MAINTENANCE).setExactLimit(1)))
+                    .where("B", Predicates.blocks(Registries.getBlock("gtceu:fusion_glass")))
+                    .where("C", Predicates.blocks(GTBlocks.SUPERCONDUCTING_COIL.get()))
+                    .where("D", Predicates.blocks(Registries.getBlock("gtceu:neutronium_frame")))
+                    .where("F", Predicates.blocks(Registries.getBlock("kubejs:molecular_coil")))
+                    .where(" ", Predicates.any())
+                    .build())
+            .workableCasingRenderer(GTLCore.id("block/casings/iridium_casing"),
+                    GTCEu.id("block/multiblock/fusion_reactor"))
+            .register();
 
     /**
      * A 位：防冻机械方块，或能源/物品/流体/维护/ME 仓室。
