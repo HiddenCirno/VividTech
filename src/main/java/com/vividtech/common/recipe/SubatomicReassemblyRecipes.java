@@ -4,7 +4,9 @@ import org.gtlcore.gtlcore.common.data.GTLMaterials;
 import org.gtlcore.gtlcore.utils.Registries;
 
 import com.gregtechceu.gtceu.api.data.chemical.ChemicalHelper;
+import com.gregtechceu.gtceu.api.data.chemical.material.Material;
 import com.gregtechceu.gtceu.api.data.tag.TagPrefix;
+import com.gregtechceu.gtceu.common.data.GTBlocks;
 import com.gregtechceu.gtceu.common.data.GTMaterials;
 
 import net.minecraft.data.recipes.FinishedRecipe;
@@ -106,6 +108,47 @@ public class SubatomicReassemblyRecipes {
         SUBATOMIC_REASSEMBLY_RECIPES.recipeBuilder("fullerene_to_fullerene_polymer_matrix_pulp_dust")
                 .inputItems(ChemicalHelper.get(TagPrefix.dust, GTLMaterials.Fullerene))
                 .outputItems(ChemicalHelper.get(TagPrefix.dust, GTLMaterials.FullerenePolymerMatrixPulp))
+                .EUt(VA[UV]).duration(200)
+                .save(provider);
+
+        // 石头粉 → 对应石头。
+        addStoneDustRecipe(provider, GTMaterials.Stone, new ItemStack(Blocks.STONE));
+        addStoneDustRecipe(provider, GTMaterials.Granite, new ItemStack(Blocks.GRANITE));
+        addStoneDustRecipe(provider, GTMaterials.GraniteRed, new ItemStack(GTBlocks.RED_GRANITE.get()));
+        addStoneDustRecipe(provider, GTMaterials.Diorite, new ItemStack(Blocks.DIORITE));
+        addStoneDustRecipe(provider, GTMaterials.Andesite, new ItemStack(Blocks.ANDESITE));
+        addStoneDustRecipe(provider, GTMaterials.Deepslate, new ItemStack(Blocks.DEEPSLATE));
+        addStoneDustRecipe(provider, GTMaterials.Basalt, new ItemStack(Blocks.BASALT));
+        addStoneDustRecipe(provider, GTMaterials.Marble, new ItemStack(GTBlocks.MARBLE.get()));
+        addStoneDustRecipe(provider, GTMaterials.Calcite, new ItemStack(Blocks.CALCITE));
+        addStoneDustRecipe(provider, GTMaterials.Endstone, new ItemStack(Blocks.END_STONE));
+        addStoneDustRecipe(provider, GTMaterials.Netherrack, new ItemStack(Blocks.NETHERRACK));
+
+        // 幽匿脉络 → 液态回响。
+        SUBATOMIC_REASSEMBLY_RECIPES.recipeBuilder("sculk_vein_to_echo_shard")
+                .inputItems(new ItemStack(Items.SCULK_VEIN, 100))
+                .inputFluids(GTLMaterials.XpJuice.getFluid(1000))
+                .inputFluids(GTLMaterials.UnknowWater.getFluid(1000))
+                .outputFluids(GTMaterials.EchoShard.getFluid(10000))
+                .EUt(VA[UV]).duration(200)
+                .save(provider);
+
+        // 液态回响 → 幽匿脉络。
+        SUBATOMIC_REASSEMBLY_RECIPES.recipeBuilder("echo_shard_to_sculk_vein")
+                .inputFluids(GTMaterials.EchoShard.getFluid(20))
+                .outputItems(new ItemStack(Items.SCULK_VEIN))
+                .EUt(VA[UV]).duration(200)
+                .save(provider);
+    }
+
+    private static void addStoneDustRecipe(Consumer<FinishedRecipe> provider, Material material, ItemStack block) {
+        ItemStack dust = ChemicalHelper.get(TagPrefix.dust, material);
+        if (dust.isEmpty()) {
+            return;
+        }
+        SUBATOMIC_REASSEMBLY_RECIPES.recipeBuilder(material.getName() + "_dust_to_block")
+                .inputItems(dust)
+                .outputItems(block)
                 .EUt(VA[UV]).duration(200)
                 .save(provider);
     }

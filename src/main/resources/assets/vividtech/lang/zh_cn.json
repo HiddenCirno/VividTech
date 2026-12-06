@@ -806,5 +806,7 @@
   "gui.vividtech.pattern_box_advanced_clear_circuits": "清除",
   "tooltip.vividtech.pattern_box_advanced_clear_circuits": "移除箱内全部样板的电路",
   "message.vividtech.pattern_box_advanced_circuit_applied": "已向 %1$s 个样板写入电路 %2$s",
-  "message.vividtech.pattern_box_advanced_circuits_cleared": "已移除 %s 个样板的电路"
+  "message.vividtech.pattern_box_advanced_circuits_cleared": "已移除 %s 个样板的电路",
+  "material.gtceu.echo_shard": "回响",
+  "fluid.gtceu.echo_shard": "回响"
 }
