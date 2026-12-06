@@ -101,5 +101,12 @@ public class SubatomicReassemblyRecipes {
                 .outputItems(ChemicalHelper.get(TagPrefix.dust, GTLMaterials.PurifiedTengam))
                 .EUt(VA[UV]).duration(200)
                 .save(provider);
+
+        // 富勒烯粉 → 富勒烯聚合物基体粉。
+        SUBATOMIC_REASSEMBLY_RECIPES.recipeBuilder("fullerene_to_fullerene_polymer_matrix_pulp_dust")
+                .inputItems(ChemicalHelper.get(TagPrefix.dust, GTLMaterials.Fullerene))
+                .outputItems(ChemicalHelper.get(TagPrefix.dust, GTLMaterials.FullerenePolymerMatrixPulp))
+                .EUt(VA[UV]).duration(200)
+                .save(provider);
     }
 }
