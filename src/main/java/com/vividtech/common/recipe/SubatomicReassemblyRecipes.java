@@ -84,5 +84,22 @@ public class SubatomicReassemblyRecipes {
                 .outputItems(new ItemStack(Items.DRAGON_EGG))
                 .EUt(VA[UV]).duration(200)
                 .save(provider);
+
+        // 柴隆纤维：C14H6N2O2，按单分子式直接重组。
+        SUBATOMIC_REASSEMBLY_RECIPES.recipeBuilder("zylon_dust")
+                .inputItems(ChemicalHelper.get(TagPrefix.dust, GTMaterials.Carbon), 14)
+                .inputFluids(GTMaterials.Hydrogen.getFluid(6000))
+                .inputFluids(GTMaterials.Nitrogen.getFluid(2000))
+                .inputFluids(GTMaterials.Oxygen.getFluid(2000))
+                .outputItems(ChemicalHelper.get(TagPrefix.dust, GTLMaterials.Zylon))
+                .EUt(VA[UV]).duration(200)
+                .save(provider);
+
+        // 碧玉粉 → 纯镃粉。
+        SUBATOMIC_REASSEMBLY_RECIPES.recipeBuilder("jasper_dust_to_purified_tengam_dust")
+                .inputItems(ChemicalHelper.get(TagPrefix.dust, GTLMaterials.Jasper))
+                .outputItems(ChemicalHelper.get(TagPrefix.dust, GTLMaterials.PurifiedTengam))
+                .EUt(VA[UV]).duration(200)
+                .save(provider);
     }
 }
