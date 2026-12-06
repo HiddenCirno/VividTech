@@ -2,8 +2,10 @@ package com.vividtech.common.data;
 
 import com.vividtech.VividTech;
 import com.vividtech.common.machine.multiblock.electric.AtmosphericCollectionUnitMachine;
+import com.vividtech.common.recipe.EntropyInverterRecipes;
 import com.vividtech.common.recipe.MatterReassemblerRecipes;
 import com.vividtech.common.recipe.PhotonRecipes;
+import com.vividtech.common.recipe.SubatomicReassemblyRecipes;
 import com.vividtech.common.recipe.condition.AvaritiaPersonalDimensionCondition;
 
 import com.hepdd.gtmthings.data.CustomItems;
@@ -99,6 +101,8 @@ public class VividGTAddon implements IGTAddon {
     public void addRecipes(Consumer<FinishedRecipe> provider) {
         PhotonRecipes.init(provider);
         MatterReassemblerRecipes.init(provider);
+        SubatomicReassemblyRecipes.init(provider);
+        EntropyInverterRecipes.init(provider);
 
         VanillaRecipeHelper.addShapelessRecipe(provider, VividTech.id("pattern_box_advanced"),
                 VividMachines.PATTERN_BOX_ADVANCED.asStack(),

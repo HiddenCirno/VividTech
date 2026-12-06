@@ -93,6 +93,18 @@ public class VividRecipeTypes {
             .setSound(GTSoundEntries.ARC);
 
     /**
+     * 熵变操纵：天熵逆变仪的专属配方类型。
+     * 具体配方尚未确定，先注册类型占位。
+     */
+    public static final GTRecipeType ENTROPY_MANIPULATION_RECIPES = GTRecipeTypes.register("entropy_manipulation",
+            GTRecipeTypes.MULTIBLOCK)
+            .setEUIO(IO.IN)
+            .setMaxTooltips(4)
+            .setMaxIOSize(6, 6, 6, 6)
+            .setProgressBar(GuiTextures.PROGRESS_BAR_ARROW, LEFT_TO_RIGHT)
+            .setSound(GTSoundEntries.COOLING);
+
+    /**
      * 亚原子重组：超能物质重组仪的第二个配方类型。
      * 具体配方尚未确定，先注册类型占位。
      */
@@ -100,7 +112,7 @@ public class VividRecipeTypes {
             GTRecipeTypes.MULTIBLOCK)
             .setEUIO(IO.IN)
             .setMaxTooltips(4)
-            .setMaxIOSize(9, 9, 6, 6)
+            .setMaxIOSize(6, 6, 6, 6)
             .setProgressBar(GuiTextures.PROGRESS_BAR_ARROW, LEFT_TO_RIGHT)
             .setSound(GTSoundEntries.ARC);
 

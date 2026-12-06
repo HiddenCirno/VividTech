@@ -1,0 +1,88 @@
+package com.vividtech.common.recipe;
+
+import org.gtlcore.gtlcore.common.data.GTLMaterials;
+import org.gtlcore.gtlcore.utils.Registries;
+
+import com.gregtechceu.gtceu.api.data.chemical.ChemicalHelper;
+import com.gregtechceu.gtceu.api.data.tag.TagPrefix;
+import com.gregtechceu.gtceu.common.data.GTMaterials;
+
+import net.minecraft.data.recipes.FinishedRecipe;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.level.block.Blocks;
+
+import java.util.function.Consumer;
+
+import static com.gregtechceu.gtceu.api.GTValues.*;
+import static com.vividtech.common.data.VividRecipeTypes.SUBATOMIC_REASSEMBLY_RECIPES;
+
+public class SubatomicReassemblyRecipes {
+
+    public static void init(Consumer<FinishedRecipe> provider) {
+        // Block Conversion Room mappings, moved to a proper recipe type.
+        SUBATOMIC_REASSEMBLY_RECIPES.recipeBuilder("grass_block_to_moss_block")
+                .inputItems(new ItemStack(Blocks.GRASS_BLOCK))
+                .outputItems(new ItemStack(Blocks.MOSS_BLOCK))
+                .EUt(VA[UV]).duration(200)
+                .save(provider);
+
+        SUBATOMIC_REASSEMBLY_RECIPES.recipeBuilder("moss_block_to_sculk")
+                .inputItems(new ItemStack(Blocks.MOSS_BLOCK))
+                .outputItems(new ItemStack(Blocks.SCULK))
+                .EUt(VA[UV]).duration(200)
+                .save(provider);
+
+        SUBATOMIC_REASSEMBLY_RECIPES.recipeBuilder("calcium_block_to_bone_block")
+                .inputItems(new ItemStack(ChemicalHelper.getBlock(TagPrefix.block, GTMaterials.Calcium)))
+                .outputItems(new ItemStack(Blocks.BONE_BLOCK))
+                .EUt(VA[UV]).duration(200)
+                .save(provider);
+
+        SUBATOMIC_REASSEMBLY_RECIPES.recipeBuilder("bone_block_to_essence_block")
+                .inputItems(new ItemStack(Blocks.BONE_BLOCK))
+                .outputItems(Registries.getItemStack("kubejs:essence_block"))
+                .EUt(VA[UV]).duration(200)
+                .save(provider);
+
+        SUBATOMIC_REASSEMBLY_RECIPES.recipeBuilder("oak_log_to_crimson_stem")
+                .inputItems(new ItemStack(Blocks.OAK_LOG))
+                .outputItems(new ItemStack(Blocks.CRIMSON_STEM))
+                .EUt(VA[UV]).duration(200)
+                .save(provider);
+
+        SUBATOMIC_REASSEMBLY_RECIPES.recipeBuilder("birch_log_to_warped_stem")
+                .inputItems(new ItemStack(Blocks.BIRCH_LOG))
+                .outputItems(new ItemStack(Blocks.WARPED_STEM))
+                .EUt(VA[UV]).duration(200)
+                .save(provider);
+
+        SUBATOMIC_REASSEMBLY_RECIPES.recipeBuilder("infused_obsidian_to_charged_draconium_block")
+                .inputItems(Registries.getItemStack("kubejs:infused_obsidian"))
+                .outputItems(Registries.getItemStack("kubejs:draconium_block_charged"))
+                .EUt(VA[UV]).duration(200)
+                .save(provider);
+
+        SUBATOMIC_REASSEMBLY_RECIPES.recipeBuilder("liquid_experience_to_dragon_breath")
+                .inputFluids(GTLMaterials.XpJuice.getFluid(1000))
+                .notConsumable(new ItemStack(Items.DRAGON_BREATH))
+                .outputFluids(GTLMaterials.DragonBreath.getFluid(1000))
+                .EUt(VA[UV]).duration(200)
+                .save(provider);
+
+        SUBATOMIC_REASSEMBLY_RECIPES.recipeBuilder("raw_chicken_to_egg")
+                .inputItems(new ItemStack(Items.CHICKEN))
+                .outputItems(new ItemStack(Items.EGG))
+                .EUt(VA[UV]).duration(200)
+                .save(provider);
+
+        SUBATOMIC_REASSEMBLY_RECIPES.recipeBuilder("dragon_egg")
+                .inputItems(new ItemStack(Items.EGG, 16))
+                .inputItems(Registries.getItemStack("kubejs:warped_ender_pearl", 64))
+                .inputFluids(GTLMaterials.Enderium.getFluid(1000))
+                .inputFluids(GTLMaterials.DragonBreath.getFluid(1000))
+                .outputItems(new ItemStack(Items.DRAGON_EGG))
+                .EUt(VA[UV]).duration(200)
+                .save(provider);
+    }
+}

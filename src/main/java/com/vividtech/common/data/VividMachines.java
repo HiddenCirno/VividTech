@@ -9,6 +9,7 @@ import com.vividtech.client.renderer.machine.SpaceElevatorMainframeRenderer;
 import com.vividtech.client.renderer.machine.SubsystemHatchRenderer;
 import com.vividtech.common.data.machines.structure.CelestialAssemblyPlantStructure;
 import com.vividtech.common.data.machines.structure.DreamElevatorStructure;
+import com.vividtech.common.data.machines.structure.EntropyInverterStructure;
 import com.vividtech.common.data.machines.structure.EyeOfWoodStructure;
 import com.vividtech.common.data.machines.structure.PrecisionPhotonManipulatorStructure;
 import com.vividtech.common.data.machines.structure.SteamProcessingModuleStructure;
@@ -46,6 +47,7 @@ import org.gtlcore.gtlcore.api.pattern.GTLPredicates;
 import org.gtlcore.gtlcore.common.data.GTLBlocks;
 import org.gtlcore.gtlcore.common.data.GTLMachines;
 import org.gtlcore.gtlcore.common.data.GTLRecipeTypes;
+import org.gtlcore.gtlcore.common.data.machines.MultiBlockMachineA;
 import org.gtlcore.gtlcore.common.data.machines.structure.MultiBlockMachineAStructureA;
 import org.gtlcore.gtlcore.common.machine.generator.MagicEnergyMachine;
 import org.gtlcore.gtlcore.common.machine.multiblock.electric.WorkableElectricParallelHatchMultipleRecipesMachine;
@@ -1101,6 +1103,47 @@ public class VividMachines {
             .workableCasingRenderer(GTLCore.id("block/casings/iridium_casing"),
                     GTCEu.id("block/multiblock/fusion_reactor"))
             .register();
+
+    /**
+     * 天熵逆变仪：鸿蒙之眼结构换皮，真空冷冻机 / 熵变操纵。
+     * 安装并行控制仓后跨配方并行；激光靶仓提供最大效能。
+     */
+    public static final MultiblockMachineDefinition ENTROPY_INVERTER = REGISTRATE
+            .multiblock("entropy_inverter", WorkableElectricParallelHatchMultipleRecipesMachine::new)
+            .langValue("Celestial Entropy Inverter")
+            .tier(GTValues.UIV)
+            .rotationState(RotationState.NON_Y_AXIS)
+            .allowExtendedFacing(false)
+            .recipeType(GTRecipeTypes.VACUUM_RECIPES)
+            .recipeType(VividRecipeTypes.ENTROPY_MANIPULATION_RECIPES)
+            .tooltips(entropyInverterTooltips())
+            .tooltipBuilder(VIVID_ADD)
+            .appearanceBlock(GTBlocks.CASING_ALUMINIUM_FROSTPROOF)
+            .pattern(definition -> EntropyInverterStructure.ENTROPY_INVERTER
+                    .where("~", Predicates.controller(Predicates.blocks(definition.get())))
+                    .where("A", Predicates.blocks(GTBlocks.CASING_ALUMINIUM_FROSTPROOF.get())
+                            .or(Predicates.autoAbilities(definition.getRecipeTypes()))
+                            .or(Predicates.abilities(PartAbility.INPUT_LASER).setMaxGlobalLimited(4))
+                            .or(Predicates.abilities(PartAbility.PARALLEL_HATCH).setMaxGlobalLimited(1))
+                            .or(Predicates.abilities(PartAbility.MAINTENANCE).setExactLimit(1)))
+                    .where("B", Predicates.blocks(GTLBlocks.DIMENSION_INJECTION_CASING.get()))
+                    .where("C", Predicates.blocks(GTLBlocks.MOLECULAR_CASING.get()))
+                    .where("D", Predicates.blocks(GTBlocks.CASING_TUNGSTENSTEEL_PIPE.get()))
+                    .where("E", Predicates.blocks(Registries.getBlock("kubejs:containment_field_generator")))
+                    .where("F", Predicates.blocks(GTBlocks.HIGH_POWER_CASING.get()))
+                    .where(" ", Predicates.any())
+                    .build())
+            .workableCasingRenderer(GTCEu.id("block/casings/solid/machine_casing_frost_proof"),
+                    GTCEu.id("block/multiblock/fusion_reactor"))
+            .register();
+
+    private static Component[] entropyInverterTooltips() {
+        Component[] tooltips = new Component[5];
+        for (int i = 0; i < tooltips.length; i++) {
+            tooltips[i] = Component.translatable("vividtech.machine.entropy_inverter.tooltip." + i);
+        }
+        return tooltips;
+    }
 
     /**
      * A 位：防冻机械方块，或能源/物品/流体/维护/ME 仓室。

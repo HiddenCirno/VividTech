@@ -1,0 +1,1141 @@
+{
+  "sources": [
+    "GTCEu 1.4.4 material builders",
+    "GTLCore material builders",
+    "pack kubejs/probe/generated/globals.d.ts for actual item/fluid IDs"
+  ],
+  "counts": {
+    "molten_materials": 95,
+    "molten_with_ingot": 94,
+    "molten_with_plate": 76,
+    "molten_with_round": 5,
+    "plasma_materials": 34,
+    "plasma_with_regular_fluid": 28,
+    "plasma_with_ingot": 19,
+    "plasma_with_plate": 20,
+    "plasma_with_round": 3
+  },
+  "molten": [
+    {
+      "material": "abyssalalloy",
+      "molten": "molten_abyssalalloy",
+      "liquid": "abyssalalloy",
+      "ingot": "gtceu:abyssalalloy_ingot",
+      "plate": "gtceu:abyssalalloy_plate",
+      "round": null
+    },
+    {
+      "material": "aluminium_bronze",
+      "molten": "molten_aluminium_bronze",
+      "liquid": "aluminium_bronze",
+      "ingot": "gtceu:aluminium_bronze_ingot",
+      "plate": "gtceu:aluminium_bronze_plate",
+      "round": null
+    },
+    {
+      "material": "arceusalloy2b",
+      "molten": "molten_arceusalloy2b",
+      "liquid": "arceusalloy2b",
+      "ingot": "gtceu:arceusalloy2b_ingot",
+      "plate": "gtceu:arceusalloy2b_plate",
+      "round": null
+    },
+    {
+      "material": "artherium_sn",
+      "molten": "molten_artherium_sn",
+      "liquid": "artherium_sn",
+      "ingot": "gtceu:artherium_sn_ingot",
+      "plate": null,
+      "round": null
+    },
+    {
+      "material": "bismuth_bronze",
+      "molten": "molten_bismuth_bronze",
+      "liquid": "bismuth_bronze",
+      "ingot": "gtceu:bismuth_bronze_ingot",
+      "plate": "gtceu:bismuth_bronze_plate",
+      "round": null
+    },
+    {
+      "material": "black_bronze",
+      "molten": "molten_black_bronze",
+      "liquid": "black_bronze",
+      "ingot": "gtceu:black_bronze_ingot",
+      "plate": "gtceu:black_bronze_plate",
+      "round": null
+    },
+    {
+      "material": "black_steel",
+      "molten": "molten_black_steel",
+      "liquid": "black_steel",
+      "ingot": "gtceu:black_steel_ingot",
+      "plate": "gtceu:black_steel_plate",
+      "round": null
+    },
+    {
+      "material": "black_titanium",
+      "molten": "molten_black_titanium",
+      "liquid": "black_titanium",
+      "ingot": "gtceu:black_titanium_ingot",
+      "plate": "gtceu:black_titanium_plate",
+      "round": null
+    },
+    {
+      "material": "blue_steel",
+      "molten": "molten_blue_steel",
+      "liquid": "blue_steel",
+      "ingot": "gtceu:blue_steel_ingot",
+      "plate": "gtceu:blue_steel_plate",
+      "round": null
+    },
+    {
+      "material": "calcium_salts",
+      "molten": "molten_calcium_salts",
+      "liquid": null,
+      "ingot": null,
+      "plate": null,
+      "round": null
+    },
+    {
+      "material": "cinobite",
+      "molten": "molten_cinobite",
+      "liquid": "cinobite",
+      "ingot": "gtceu:cinobite_ingot",
+      "plate": "gtceu:cinobite_plate",
+      "round": null
+    },
+    {
+      "material": "dalisenite",
+      "molten": "molten_dalisenite",
+      "liquid": "dalisenite",
+      "ingot": "gtceu:dalisenite_ingot",
+      "plate": "gtceu:dalisenite_plate",
+      "round": null
+    },
+    {
+      "material": "eglin_steel",
+      "molten": "molten_eglin_steel",
+      "liquid": "eglin_steel",
+      "ingot": "gtceu:eglin_steel_ingot",
+      "plate": "gtceu:eglin_steel_plate",
+      "round": null
+    },
+    {
+      "material": "enderite",
+      "molten": "molten_enderite",
+      "liquid": "enderite",
+      "ingot": "gtceu:enderite_ingot",
+      "plate": "gtceu:enderite_plate",
+      "round": null
+    },
+    {
+      "material": "energetic_alloy",
+      "molten": "molten_energetic_alloy",
+      "liquid": "energetic_alloy",
+      "ingot": "gtceu:energetic_alloy_ingot",
+      "plate": null,
+      "round": null
+    },
+    {
+      "material": "enriched_naquadah_trinium_europium_duranide",
+      "molten": "molten_enriched_naquadah_trinium_europium_duranide",
+      "liquid": "enriched_naquadah_trinium_europium_duranide",
+      "ingot": "gtceu:enriched_naquadah_trinium_europium_duranide_ingot",
+      "plate": "gtceu:enriched_naquadah_trinium_europium_duranide_plate",
+      "round": null
+    },
+    {
+      "material": "fall_king",
+      "molten": "molten_fall_king",
+      "liquid": "fall_king",
+      "ingot": "gtceu:fall_king_ingot",
+      "plate": null,
+      "round": null
+    },
+    {
+      "material": "fluxed_electrum",
+      "molten": "molten_fluxed_electrum",
+      "liquid": "fluxed_electrum",
+      "ingot": "gtceu:fluxed_electrum_ingot",
+      "plate": "gtceu:fluxed_electrum_plate",
+      "round": null
+    },
+    {
+      "material": "gallium_arsenide",
+      "molten": "molten_gallium_arsenide",
+      "liquid": "gallium_arsenide",
+      "ingot": "gtceu:gallium_arsenide_ingot",
+      "plate": "gtceu:gallium_arsenide_plate",
+      "round": null
+    },
+    {
+      "material": "germaniumtungstennitride",
+      "molten": "molten_germaniumtungstennitride",
+      "liquid": "germaniumtungstennitride",
+      "ingot": "gtceu:germaniumtungstennitride_ingot",
+      "plate": "gtceu:germaniumtungstennitride_plate",
+      "round": null
+    },
+    {
+      "material": "grisium",
+      "molten": "molten_grisium",
+      "liquid": "grisium",
+      "ingot": "gtceu:grisium_ingot",
+      "plate": "gtceu:grisium_plate",
+      "round": null
+    },
+    {
+      "material": "hastelloy_c_276",
+      "molten": "molten_hastelloy_c_276",
+      "liquid": "hastelloy_c_276",
+      "ingot": "gtceu:hastelloy_c_276_ingot",
+      "plate": "gtceu:hastelloy_c_276_plate",
+      "round": null
+    },
+    {
+      "material": "hastelloy_n",
+      "molten": "molten_hastelloy_n",
+      "liquid": "hastelloy_n",
+      "ingot": "gtceu:hastelloy_n_ingot",
+      "plate": "gtceu:hastelloy_n_plate",
+      "round": null
+    },
+    {
+      "material": "hastelloy_n_75",
+      "molten": "molten_hastelloy_n_75",
+      "liquid": "hastelloy_n_75",
+      "ingot": "gtceu:hastelloy_n_75_ingot",
+      "plate": "gtceu:hastelloy_n_75_plate",
+      "round": null
+    },
+    {
+      "material": "hastelloy_x",
+      "molten": "molten_hastelloy_x",
+      "liquid": "hastelloy_x",
+      "ingot": "gtceu:hastelloy_x_ingot",
+      "plate": "gtceu:hastelloy_x_plate",
+      "round": null
+    },
+    {
+      "material": "hastelloyk_243",
+      "molten": "molten_hastelloyk_243",
+      "liquid": "hastelloyk_243",
+      "ingot": "gtceu:hastelloyk_243_ingot",
+      "plate": "gtceu:hastelloyk_243_plate",
+      "round": "gtceu:hastelloyk_243_round"
+    },
+    {
+      "material": "hastelloyx_78",
+      "molten": "molten_hastelloyx_78",
+      "liquid": "hastelloyx_78",
+      "ingot": "gtceu:hastelloyx_78_ingot",
+      "plate": "gtceu:hastelloyx_78_plate",
+      "round": "gtceu:hastelloyx_78_round"
+    },
+    {
+      "material": "highurabilityompoundteel",
+      "molten": "molten_highurabilityompoundteel",
+      "liquid": "highurabilityompoundteel",
+      "ingot": "gtceu:highurabilityompoundteel_ingot",
+      "plate": "gtceu:highurabilityompoundteel_plate",
+      "round": null
+    },
+    {
+      "material": "hikarium",
+      "molten": "molten_hikarium",
+      "liquid": "hikarium",
+      "ingot": "gtceu:hikarium_ingot",
+      "plate": "gtceu:hikarium_plate",
+      "round": null
+    },
+    {
+      "material": "hsla_steel",
+      "molten": "molten_hsla_steel",
+      "liquid": "hsla_steel",
+      "ingot": "gtceu:hsla_steel_ingot",
+      "plate": "gtceu:hsla_steel_plate",
+      "round": null
+    },
+    {
+      "material": "hsse",
+      "molten": "molten_hsse",
+      "liquid": "hsse",
+      "ingot": "gtceu:hsse_ingot",
+      "plate": "gtceu:hsse_plate",
+      "round": null
+    },
+    {
+      "material": "hssg",
+      "molten": "molten_hssg",
+      "liquid": "hssg",
+      "ingot": "gtceu:hssg_ingot",
+      "plate": "gtceu:hssg_plate",
+      "round": null
+    },
+    {
+      "material": "hsss",
+      "molten": "molten_hsss",
+      "liquid": "hsss",
+      "ingot": "gtceu:hsss_ingot",
+      "plate": "gtceu:hsss_plate",
+      "round": "gtceu:hsss_round"
+    },
+    {
+      "material": "incoloy_ma_956",
+      "molten": "molten_incoloy_ma_956",
+      "liquid": "incoloy_ma_956",
+      "ingot": "gtceu:incoloy_ma_956_ingot",
+      "plate": "gtceu:incoloy_ma_956_plate",
+      "round": null
+    },
+    {
+      "material": "inconel_625",
+      "molten": "molten_inconel_625",
+      "liquid": "inconel_625",
+      "ingot": "gtceu:inconel_625_ingot",
+      "plate": "gtceu:inconel_625_plate",
+      "round": null
+    },
+    {
+      "material": "inconel_792",
+      "molten": "molten_inconel_792",
+      "liquid": "inconel_792",
+      "ingot": "gtceu:inconel_792_ingot",
+      "plate": "gtceu:inconel_792_plate",
+      "round": null
+    },
+    {
+      "material": "indalloy_140",
+      "molten": "molten_indalloy_140",
+      "liquid": "indalloy_140",
+      "ingot": "gtceu:indalloy_140_ingot",
+      "plate": null,
+      "round": null
+    },
+    {
+      "material": "indium_tin_barium_titanium_cuprate",
+      "molten": "molten_indium_tin_barium_titanium_cuprate",
+      "liquid": "indium_tin_barium_titanium_cuprate",
+      "ingot": "gtceu:indium_tin_barium_titanium_cuprate_ingot",
+      "plate": "gtceu:indium_tin_barium_titanium_cuprate_plate",
+      "round": null
+    },
+    {
+      "material": "kanthal",
+      "molten": "molten_kanthal",
+      "liquid": "kanthal",
+      "ingot": "gtceu:kanthal_ingot",
+      "plate": "gtceu:kanthal_plate",
+      "round": null
+    },
+    {
+      "material": "lafium",
+      "molten": "molten_lafium",
+      "liquid": "lafium",
+      "ingot": "gtceu:lafium_ingot",
+      "plate": "gtceu:lafium_plate",
+      "round": null
+    },
+    {
+      "material": "lumiium",
+      "molten": "molten_lumiium",
+      "liquid": "lumiium",
+      "ingot": "gtceu:lumiium_ingot",
+      "plate": null,
+      "round": null
+    },
+    {
+      "material": "magnesium_diboride",
+      "molten": "molten_magnesium_diboride",
+      "liquid": "magnesium_diboride",
+      "ingot": "gtceu:magnesium_diboride_ingot",
+      "plate": null,
+      "round": null
+    },
+    {
+      "material": "manganese_phosphide",
+      "molten": "molten_manganese_phosphide",
+      "liquid": "manganese_phosphide",
+      "ingot": "gtceu:manganese_phosphide_ingot",
+      "plate": null,
+      "round": null
+    },
+    {
+      "material": "mar_m_200_steel",
+      "molten": "molten_mar_m_200_steel",
+      "liquid": "mar_m_200_steel",
+      "ingot": "gtceu:mar_m_200_steel_ingot",
+      "plate": "gtceu:mar_m_200_steel_plate",
+      "round": null
+    },
+    {
+      "material": "maraging_steel_300",
+      "molten": "molten_maraging_steel_300",
+      "liquid": "maraging_steel_300",
+      "ingot": "gtceu:maraging_steel_300_ingot",
+      "plate": "gtceu:maraging_steel_300_plate",
+      "round": null
+    },
+    {
+      "material": "mercury_barium_calcium_cuprate",
+      "molten": "molten_mercury_barium_calcium_cuprate",
+      "liquid": "mercury_barium_calcium_cuprate",
+      "ingot": "gtceu:mercury_barium_calcium_cuprate_ingot",
+      "plate": null,
+      "round": null
+    },
+    {
+      "material": "molybdenum_disilicide",
+      "molten": "molten_molybdenum_disilicide",
+      "liquid": "molybdenum_disilicide",
+      "ingot": "gtceu:molybdenum_disilicide_ingot",
+      "plate": "gtceu:molybdenum_disilicide_plate",
+      "round": null
+    },
+    {
+      "material": "naquadah_alloy",
+      "molten": "molten_naquadah_alloy",
+      "liquid": "naquadah_alloy",
+      "ingot": "gtceu:naquadah_alloy_ingot",
+      "plate": "gtceu:naquadah_alloy_plate",
+      "round": null
+    },
+    {
+      "material": "naquadriatictaranium",
+      "molten": "molten_naquadriatictaranium",
+      "liquid": "naquadriatictaranium",
+      "ingot": "gtceu:naquadriatictaranium_ingot",
+      "plate": "gtceu:naquadriatictaranium_plate",
+      "round": null
+    },
+    {
+      "material": "nichrome",
+      "molten": "molten_nichrome",
+      "liquid": "nichrome",
+      "ingot": "gtceu:nichrome_ingot",
+      "plate": "gtceu:nichrome_plate",
+      "round": null
+    },
+    {
+      "material": "niobium_nitride",
+      "molten": "molten_niobium_nitride",
+      "liquid": "niobium_nitride",
+      "ingot": "gtceu:niobium_nitride_ingot",
+      "plate": "gtceu:niobium_nitride_plate",
+      "round": null
+    },
+    {
+      "material": "niobium_titanium",
+      "molten": "molten_niobium_titanium",
+      "liquid": "niobium_titanium",
+      "ingot": "gtceu:niobium_titanium_ingot",
+      "plate": "gtceu:niobium_titanium_plate",
+      "round": null
+    },
+    {
+      "material": "osmiridium",
+      "molten": "molten_osmiridium",
+      "liquid": "osmiridium",
+      "ingot": "gtceu:osmiridium_ingot",
+      "plate": "gtceu:osmiridium_plate",
+      "round": "gtceu:osmiridium_round"
+    },
+    {
+      "material": "periodicium",
+      "molten": "molten_periodicium",
+      "liquid": "periodicium",
+      "ingot": "gtceu:periodicium_ingot",
+      "plate": null,
+      "round": null
+    },
+    {
+      "material": "pikyonium",
+      "molten": "molten_pikyonium",
+      "liquid": "pikyonium",
+      "ingot": "gtceu:pikyonium_ingot",
+      "plate": "gtceu:pikyonium_plate",
+      "round": null
+    },
+    {
+      "material": "quantum",
+      "molten": "molten_quantum",
+      "liquid": "quantum",
+      "ingot": "gtceu:quantum_ingot",
+      "plate": "gtceu:quantum_plate",
+      "round": null
+    },
+    {
+      "material": "rareearth",
+      "molten": "molten_rareearth",
+      "liquid": "rareearth",
+      "ingot": "gtceu:rareearth_ingot",
+      "plate": null,
+      "round": null
+    },
+    {
+      "material": "reactor_steel",
+      "molten": "molten_reactor_steel",
+      "liquid": "reactor_steel",
+      "ingot": "gtceu:reactor_steel_ingot",
+      "plate": "gtceu:reactor_steel_plate",
+      "round": null
+    },
+    {
+      "material": "red_steel",
+      "molten": "molten_red_steel",
+      "liquid": "red_steel",
+      "ingot": "gtceu:red_steel_ingot",
+      "plate": "gtceu:red_steel_plate",
+      "round": null
+    },
+    {
+      "material": "rhodium_plated_palladium",
+      "molten": "molten_rhodium_plated_palladium",
+      "liquid": "rhodium_plated_palladium",
+      "ingot": "gtceu:rhodium_plated_palladium_ingot",
+      "plate": "gtceu:rhodium_plated_palladium_plate",
+      "round": null
+    },
+    {
+      "material": "rose_gold",
+      "molten": "molten_rose_gold",
+      "liquid": "rose_gold",
+      "ingot": "gtceu:rose_gold_ingot",
+      "plate": "gtceu:rose_gold_plate",
+      "round": null
+    },
+    {
+      "material": "rtm_alloy",
+      "molten": "molten_rtm_alloy",
+      "liquid": "rtm_alloy",
+      "ingot": "gtceu:rtm_alloy_ingot",
+      "plate": null,
+      "round": null
+    },
+    {
+      "material": "ruthenium_trinium_americium_neutronate",
+      "molten": "molten_ruthenium_trinium_americium_neutronate",
+      "liquid": "ruthenium_trinium_americium_neutronate",
+      "ingot": "gtceu:ruthenium_trinium_americium_neutronate_ingot",
+      "plate": "gtceu:ruthenium_trinium_americium_neutronate_plate",
+      "round": null
+    },
+    {
+      "material": "samarium_iron_arsenic_oxide",
+      "molten": "molten_samarium_iron_arsenic_oxide",
+      "liquid": "samarium_iron_arsenic_oxide",
+      "ingot": "gtceu:samarium_iron_arsenic_oxide_ingot",
+      "plate": null,
+      "round": null
+    },
+    {
+      "material": "silicon_carbide",
+      "molten": "molten_silicon_carbide",
+      "liquid": "silicon_carbide",
+      "ingot": "gtceu:silicon_carbide_ingot",
+      "plate": "gtceu:silicon_carbide_plate",
+      "round": null
+    },
+    {
+      "material": "stainless_steel",
+      "molten": "molten_stainless_steel",
+      "liquid": "stainless_steel",
+      "ingot": "gtceu:stainless_steel_ingot",
+      "plate": "gtceu:stainless_steel_plate",
+      "round": null
+    },
+    {
+      "material": "stellite",
+      "molten": "molten_stellite",
+      "liquid": "stellite",
+      "ingot": "gtceu:stellite_ingot",
+      "plate": "gtceu:stellite_plate",
+      "round": null
+    },
+    {
+      "material": "stellite_100",
+      "molten": "molten_stellite_100",
+      "liquid": "stellite_100",
+      "ingot": "gtceu:stellite_100_ingot",
+      "plate": "gtceu:stellite_100_plate",
+      "round": null
+    },
+    {
+      "material": "sterling_silver",
+      "molten": "molten_sterling_silver",
+      "liquid": "sterling_silver",
+      "ingot": "gtceu:sterling_silver_ingot",
+      "plate": "gtceu:sterling_silver_plate",
+      "round": null
+    },
+    {
+      "material": "superheavy_h_alloy",
+      "molten": "molten_superheavy_h_alloy",
+      "liquid": "superheavy_h_alloy",
+      "ingot": "gtceu:superheavy_h_alloy_ingot",
+      "plate": "gtceu:superheavy_h_alloy_plate",
+      "round": null
+    },
+    {
+      "material": "superheavy_l_alloy",
+      "molten": "molten_superheavy_l_alloy",
+      "liquid": "superheavy_l_alloy",
+      "ingot": "gtceu:superheavy_l_alloy_ingot",
+      "plate": "gtceu:superheavy_l_alloy_plate",
+      "round": null
+    },
+    {
+      "material": "tairitsu",
+      "molten": "molten_tairitsu",
+      "liquid": "tairitsu",
+      "ingot": "gtceu:tairitsu_ingot",
+      "plate": null,
+      "round": null
+    },
+    {
+      "material": "tanmolyium",
+      "molten": "molten_tanmolyium",
+      "liquid": "tanmolyium",
+      "ingot": "gtceu:tanmolyium_ingot",
+      "plate": "gtceu:tanmolyium_plate",
+      "round": null
+    },
+    {
+      "material": "tantalloy_61",
+      "molten": "molten_tantalloy_61",
+      "liquid": "tantalloy_61",
+      "ingot": "gtceu:tantalloy_61_ingot",
+      "plate": null,
+      "round": null
+    },
+    {
+      "material": "tantalum_carbide",
+      "molten": "molten_tantalum_carbide",
+      "liquid": "tantalum_carbide",
+      "ingot": "gtceu:tantalum_carbide_ingot",
+      "plate": "gtceu:tantalum_carbide_plate",
+      "round": null
+    },
+    {
+      "material": "titan_precision_steel",
+      "molten": "molten_titan_precision_steel",
+      "liquid": "titan_precision_steel",
+      "ingot": "gtceu:titan_precision_steel_ingot",
+      "plate": "gtceu:titan_precision_steel_plate",
+      "round": null
+    },
+    {
+      "material": "titanium_carbide",
+      "molten": "molten_titanium_carbide",
+      "liquid": "titanium_carbide",
+      "ingot": "gtceu:titanium_carbide_ingot",
+      "plate": "gtceu:titanium_carbide_plate",
+      "round": null
+    },
+    {
+      "material": "titanium_tungsten_carbide",
+      "molten": "molten_titanium_tungsten_carbide",
+      "liquid": "titanium_tungsten_carbide",
+      "ingot": "gtceu:titanium_tungsten_carbide_ingot",
+      "plate": "gtceu:titanium_tungsten_carbide_plate",
+      "round": null
+    },
+    {
+      "material": "titansteel",
+      "molten": "molten_titansteel",
+      "liquid": "titansteel",
+      "ingot": "gtceu:titansteel_ingot",
+      "plate": "gtceu:titansteel_plate",
+      "round": null
+    },
+    {
+      "material": "transition",
+      "molten": "molten_transition",
+      "liquid": "transition",
+      "ingot": "gtceu:transition_ingot",
+      "plate": null,
+      "round": null
+    },
+    {
+      "material": "trinium_titanium",
+      "molten": "molten_trinium_titanium",
+      "liquid": "trinium_titanium",
+      "ingot": "gtceu:trinium_titanium_ingot",
+      "plate": "gtceu:trinium_titanium_plate",
+      "round": null
+    },
+    {
+      "material": "tungsten_carbide",
+      "molten": "molten_tungsten_carbide",
+      "liquid": "tungsten_carbide",
+      "ingot": "gtceu:tungsten_carbide_ingot",
+      "plate": "gtceu:tungsten_carbide_plate",
+      "round": null
+    },
+    {
+      "material": "tungsten_steel",
+      "molten": "molten_tungsten_steel",
+      "liquid": "tungsten_steel",
+      "ingot": "gtceu:tungsten_steel_ingot",
+      "plate": "gtceu:tungsten_steel_plate",
+      "round": null
+    },
+    {
+      "material": "ultimet",
+      "molten": "molten_ultimet",
+      "liquid": "ultimet",
+      "ingot": "gtceu:ultimet_ingot",
+      "plate": "gtceu:ultimet_plate",
+      "round": null
+    },
+    {
+      "material": "uranium_rhodium_dinaquadide",
+      "molten": "molten_uranium_rhodium_dinaquadide",
+      "liquid": "uranium_rhodium_dinaquadide",
+      "ingot": "gtceu:uranium_rhodium_dinaquadide_ingot",
+      "plate": "gtceu:uranium_rhodium_dinaquadide_plate",
+      "round": null
+    },
+    {
+      "material": "uranium_triplatinum",
+      "molten": "molten_uranium_triplatinum",
+      "liquid": "uranium_triplatinum",
+      "ingot": "gtceu:uranium_triplatinum_ingot",
+      "plate": null,
+      "round": null
+    },
+    {
+      "material": "vanadium_gallium",
+      "molten": "molten_vanadium_gallium",
+      "liquid": "vanadium_gallium",
+      "ingot": "gtceu:vanadium_gallium_ingot",
+      "plate": "gtceu:vanadium_gallium_plate",
+      "round": null
+    },
+    {
+      "material": "vanadium_steel",
+      "molten": "molten_vanadium_steel",
+      "liquid": "vanadium_steel",
+      "ingot": "gtceu:vanadium_steel_ingot",
+      "plate": "gtceu:vanadium_steel_plate",
+      "round": null
+    },
+    {
+      "material": "vibramantium",
+      "molten": "molten_vibramantium",
+      "liquid": "vibramantium",
+      "ingot": "gtceu:vibramantium_ingot",
+      "plate": "gtceu:vibramantium_plate",
+      "round": "gtceu:vibramantium_round"
+    },
+    {
+      "material": "vibrant_alloy",
+      "molten": "molten_vibrant_alloy",
+      "liquid": "vibrant_alloy",
+      "ingot": "gtceu:vibrant_alloy_ingot",
+      "plate": null,
+      "round": null
+    },
+    {
+      "material": "watertight_steel",
+      "molten": "molten_watertight_steel",
+      "liquid": "watertight_steel",
+      "ingot": "gtceu:watertight_steel_ingot",
+      "plate": "gtceu:watertight_steel_plate",
+      "round": null
+    },
+    {
+      "material": "woods_glass",
+      "molten": "molten_woods_glass",
+      "liquid": "woods_glass",
+      "ingot": "gtceu:woods_glass_ingot",
+      "plate": null,
+      "round": null
+    },
+    {
+      "material": "yttrium_barium_cuprate",
+      "molten": "molten_yttrium_barium_cuprate",
+      "liquid": "yttrium_barium_cuprate",
+      "ingot": "gtceu:yttrium_barium_cuprate_ingot",
+      "plate": "gtceu:yttrium_barium_cuprate_plate",
+      "round": null
+    },
+    {
+      "material": "zeron_100",
+      "molten": "molten_zeron_100",
+      "liquid": "zeron_100",
+      "ingot": "gtceu:zeron_100_ingot",
+      "plate": "gtceu:zeron_100_plate",
+      "round": null
+    },
+    {
+      "material": "zirconium_carbide",
+      "molten": "molten_zirconium_carbide",
+      "liquid": "zirconium_carbide",
+      "ingot": "gtceu:zirconium_carbide_ingot",
+      "plate": "gtceu:zirconium_carbide_plate",
+      "round": null
+    }
+  ],
+  "plasma": [
+    {
+      "material": "actinium_superhydride",
+      "plasma": "actinium_superhydride_plasma",
+      "regular_key": null,
+      "regular_fluid": null,
+      "ingot": null,
+      "plate": null,
+      "round": null
+    },
+    {
+      "material": "adamantium",
+      "plasma": "adamantium_plasma",
+      "regular_key": "LIQUID",
+      "regular_fluid": "adamantium",
+      "ingot": "gtceu:adamantium_ingot",
+      "plate": "gtceu:adamantium_plate",
+      "round": null
+    },
+    {
+      "material": "argon",
+      "plasma": "argon_plasma",
+      "regular_key": "GAS",
+      "regular_fluid": "argon",
+      "ingot": null,
+      "plate": null,
+      "round": null
+    },
+    {
+      "material": "astraltitanium",
+      "plasma": "astraltitanium_plasma",
+      "regular_key": "LIQUID",
+      "regular_fluid": "astraltitanium",
+      "ingot": "gtceu:astraltitanium_ingot",
+      "plate": "gtceu:astraltitanium_plate",
+      "round": null
+    },
+    {
+      "material": "celestialtungsten",
+      "plasma": "celestialtungsten_plasma",
+      "regular_key": "LIQUID",
+      "regular_fluid": "celestialtungsten",
+      "ingot": "gtceu:celestialtungsten_ingot",
+      "plate": "gtceu:celestialtungsten_plate",
+      "round": null
+    },
+    {
+      "material": "chaos",
+      "plasma": "chaos_plasma",
+      "regular_key": "LIQUID",
+      "regular_fluid": "chaos",
+      "ingot": "gtceu:chaos_ingot",
+      "plate": "gtceu:chaos_plate",
+      "round": null
+    },
+    {
+      "material": "cosmic_mesh",
+      "plasma": "cosmic_mesh_plasma",
+      "regular_key": "LIQUID",
+      "regular_fluid": "liquid_cosmic_mesh",
+      "ingot": null,
+      "plate": null,
+      "round": null
+    },
+    {
+      "material": "crystalmatrix",
+      "plasma": "crystalmatrix_plasma",
+      "regular_key": "LIQUID",
+      "regular_fluid": "crystalmatrix",
+      "ingot": "gtceu:crystalmatrix_ingot",
+      "plate": "gtceu:crystalmatrix_plate",
+      "round": null
+    },
+    {
+      "material": "degenerate_rhenium",
+      "plasma": "degenerate_rhenium_plasma",
+      "regular_key": "LIQUID",
+      "regular_fluid": "liquid_degenerate_rhenium",
+      "ingot": null,
+      "plate": "gtceu:degenerate_rhenium_plate",
+      "round": null
+    },
+    {
+      "material": "dense_neutron",
+      "plasma": "dense_neutron_plasma",
+      "regular_key": null,
+      "regular_fluid": null,
+      "ingot": null,
+      "plate": null,
+      "round": null
+    },
+    {
+      "material": "draconiumawakened",
+      "plasma": "draconiumawakened_plasma",
+      "regular_key": "LIQUID",
+      "regular_fluid": "draconiumawakened",
+      "ingot": "gtceu:draconiumawakened_ingot",
+      "plate": "gtceu:draconiumawakened_plate",
+      "round": null
+    },
+    {
+      "material": "echoite",
+      "plasma": "echoite_plasma",
+      "regular_key": "LIQUID",
+      "regular_fluid": "echoite",
+      "ingot": "gtceu:echoite_ingot",
+      "plate": "gtceu:echoite_plate",
+      "round": null
+    },
+    {
+      "material": "enderium",
+      "plasma": "enderium_plasma",
+      "regular_key": "LIQUID",
+      "regular_fluid": "enderium",
+      "ingot": "gtceu:enderium_ingot",
+      "plate": "gtceu:enderium_plate",
+      "round": null
+    },
+    {
+      "material": "flyb",
+      "plasma": "flyb_plasma",
+      "regular_key": null,
+      "regular_fluid": null,
+      "ingot": null,
+      "plate": null,
+      "round": null
+    },
+    {
+      "material": "heavy_quark_degenerate_matter",
+      "plasma": "heavy_quark_degenerate_matter_plasma",
+      "regular_key": "LIQUID",
+      "regular_fluid": "heavy_quark_degenerate_matter",
+      "ingot": "gtceu:heavy_quark_degenerate_matter_ingot",
+      "plate": "gtceu:heavy_quark_degenerate_matter_plate",
+      "round": null
+    },
+    {
+      "material": "helium",
+      "plasma": "helium_plasma",
+      "regular_key": "GAS",
+      "regular_fluid": "helium",
+      "ingot": null,
+      "plate": null,
+      "round": null
+    },
+    {
+      "material": "high_energy_quark_gluon",
+      "plasma": "high_energy_quark_gluon_plasma",
+      "regular_key": null,
+      "regular_fluid": null,
+      "ingot": null,
+      "plate": null,
+      "round": null
+    },
+    {
+      "material": "infuscolium",
+      "plasma": "infuscolium_plasma",
+      "regular_key": "LIQUID",
+      "regular_fluid": "infuscolium",
+      "ingot": "gtceu:infuscolium_ingot",
+      "plate": "gtceu:infuscolium_plate",
+      "round": "gtceu:infuscolium_round"
+    },
+    {
+      "material": "iron",
+      "plasma": "iron_plasma",
+      "regular_key": "LIQUID",
+      "regular_fluid": "iron",
+      "ingot": "minecraft:iron_ingot",
+      "plate": "gtceu:iron_plate",
+      "round": "gtceu:iron_round"
+    },
+    {
+      "material": "legendarium",
+      "plasma": "legendarium_plasma",
+      "regular_key": "LIQUID",
+      "regular_fluid": "legendarium",
+      "ingot": "gtceu:legendarium_ingot",
+      "plate": "gtceu:legendarium_plate",
+      "round": null
+    },
+    {
+      "material": "metastable_hassium",
+      "plasma": "metastable_hassium_plasma",
+      "regular_key": "LIQUID",
+      "regular_fluid": "liquid_metastable_hassium",
+      "ingot": null,
+      "plate": null,
+      "round": null
+    },
+    {
+      "material": "mithril",
+      "plasma": "mithril_plasma",
+      "regular_key": "LIQUID",
+      "regular_fluid": "mithril",
+      "ingot": "gtceu:mithril_ingot",
+      "plate": "gtceu:mithril_plate",
+      "round": null
+    },
+    {
+      "material": "nickel",
+      "plasma": "nickel_plasma",
+      "regular_key": "LIQUID",
+      "regular_fluid": "nickel",
+      "ingot": "gtceu:nickel_ingot",
+      "plate": "gtceu:nickel_plate",
+      "round": null
+    },
+    {
+      "material": "nitrogen",
+      "plasma": "nitrogen_plasma",
+      "regular_key": "GAS",
+      "regular_fluid": "nitrogen",
+      "ingot": null,
+      "plate": null,
+      "round": null
+    },
+    {
+      "material": "orichalcum",
+      "plasma": "orichalcum_plasma",
+      "regular_key": "LIQUID",
+      "regular_fluid": "orichalcum",
+      "ingot": "gtceu:orichalcum_ingot",
+      "plate": "gtceu:orichalcum_plate",
+      "round": "gtceu:orichalcum_round"
+    },
+    {
+      "material": "oxygen",
+      "plasma": "oxygen_plasma",
+      "regular_key": "GAS",
+      "regular_fluid": "oxygen",
+      "ingot": null,
+      "plate": null,
+      "round": null
+    },
+    {
+      "material": "quantumchromodynamically_confined_matter",
+      "plasma": "quantumchromodynamically_confined_matter_plasma",
+      "regular_key": "LIQUID",
+      "regular_fluid": "quantumchromodynamically_confined_matter",
+      "ingot": "gtceu:quantumchromodynamically_confined_matter_ingot",
+      "plate": "gtceu:quantumchromodynamically_confined_matter_plate",
+      "round": null
+    },
+    {
+      "material": "quark_gluon",
+      "plasma": "quark_gluon_plasma",
+      "regular_key": null,
+      "regular_fluid": null,
+      "ingot": null,
+      "plate": null,
+      "round": null
+    },
+    {
+      "material": "quasifissioning",
+      "plasma": "quasifissioning_plasma",
+      "regular_key": "LIQUID",
+      "regular_fluid": "liquid_quasifissioning",
+      "ingot": null,
+      "plate": null,
+      "round": null
+    },
+    {
+      "material": "raw_star_matter",
+      "plasma": "raw_star_matter_plasma",
+      "regular_key": null,
+      "regular_fluid": null,
+      "ingot": null,
+      "plate": null,
+      "round": null
+    },
+    {
+      "material": "silver",
+      "plasma": "silver_plasma",
+      "regular_key": "LIQUID",
+      "regular_fluid": "silver",
+      "ingot": "gtceu:silver_ingot",
+      "plate": "gtceu:silver_plate",
+      "round": null
+    },
+    {
+      "material": "starmetal",
+      "plasma": "starmetal_plasma",
+      "regular_key": "LIQUID",
+      "regular_fluid": "starmetal",
+      "ingot": "gtceu:starmetal_ingot",
+      "plate": "gtceu:starmetal_plate",
+      "round": null
+    },
+    {
+      "material": "taranium_rich_liquid_helium_4",
+      "plasma": "taranium_rich_liquid_helium_4_plasma",
+      "regular_key": "LIQUID",
+      "regular_fluid": "taranium_rich_liquid_helium_4",
+      "ingot": null,
+      "plate": null,
+      "round": null
+    },
+    {
+      "material": "vibranium",
+      "plasma": "vibranium_plasma",
+      "regular_key": "LIQUID",
+      "regular_fluid": "vibranium",
+      "ingot": "gtceu:vibranium_ingot",
+      "plate": "gtceu:vibranium_plate",
+      "round": null
+    }
+  ],
+  "special_cases": {
+    "no_regular_fluid": [
+      "actinium_superhydride",
+      "dense_neutron",
+      "flyb",
+      "high_energy_quark_gluon",
+      "quark_gluon",
+      "raw_star_matter"
+    ],
+    "molten_without_ingot": [
+      "calcium_salts"
+    ],
+    "molten_without_plate": [
+      "artherium_sn",
+      "calcium_salts",
+      "energetic_alloy",
+      "fall_king",
+      "indalloy_140",
+      "lumiium",
+      "magnesium_diboride",
+      "manganese_phosphide",
+      "mercury_barium_calcium_cuprate",
+      "periodicium",
+      "rareearth",
+      "rtm_alloy",
+      "samarium_iron_arsenic_oxide",
+      "tairitsu",
+      "tantalloy_61",
+      "transition",
+      "uranium_triplatinum",
+      "vibrant_alloy",
+      "woods_glass"
+    ],
+    "plasma_without_shapes": [
+      "actinium_superhydride",
+      "argon",
+      "cosmic_mesh",
+      "dense_neutron",
+      "flyb",
+      "helium",
+      "high_energy_quark_gluon",
+      "metastable_hassium",
+      "nitrogen",
+      "oxygen",
+      "quark_gluon",
+      "quasifissioning",
+      "raw_star_matter",
+      "taranium_rich_liquid_helium_4"
+    ],
+    "plate_only_examples": [
+      "degenerate_rhenium"
+    ]
+  }
+}
