@@ -671,7 +671,7 @@
   "gtceu.entropy_inverter": "Celestial Entropy Inverter",
   "gtceu.entropy_manipulation": "Entropy Manipulation",
   "vividtech.machine.entropy_inverter.tooltip.0": "§dThe heavenly law turns, all things perish",
-  "vividtech.machine.entropy_inverter.tooltip.1": "§7Recipe types: §eVacuum Freezer§7, §eEntropy Manipulation",
+  "vividtech.machine.entropy_inverter.tooltip.1": "§7Recipe types: §eCrystal Aggregation§7, §eVacuum Freezer§7, §eEntropy Manipulation",
   "vividtech.machine.entropy_inverter.tooltip.2": "§7With a parallel control hatch installed, multiple identical recipes can be processed at once",
   "vividtech.machine.entropy_inverter.tooltip.3": "§7Install a §elaser target hatch§7 for maximum performance",
   "vividtech.machine.entropy_inverter.tooltip.4": "§7Supports §6cross-recipe parallel processing",

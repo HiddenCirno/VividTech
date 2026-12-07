@@ -1114,6 +1114,7 @@ public class VividMachines {
             .tier(GTValues.UIV)
             .rotationState(RotationState.NON_Y_AXIS)
             .allowExtendedFacing(false)
+            .recipeType(VividRecipeTypes.CRYSTAL_AGGREGATION_RECIPES)
             .recipeType(GTRecipeTypes.VACUUM_RECIPES)
             .recipeType(VividRecipeTypes.ENTROPY_MANIPULATION_RECIPES)
             .tooltips(entropyInverterTooltips())

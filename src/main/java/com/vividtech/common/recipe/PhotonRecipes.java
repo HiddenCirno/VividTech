@@ -60,6 +60,7 @@ public class PhotonRecipes {
                 .save(provider);
 
         PHOTON_MANIPULATION_RECIPES.recipeBuilder("neutronium_wafer")
+                .circuitMeta(1)
                 .inputItems(block, Silicon, 32)
                 .inputItems(ingot, Neutronium, 4)
                 .inputItems(dust, GalliumArsenide, 2)
@@ -71,6 +72,7 @@ public class PhotonRecipes {
                 .save(provider);
 
         PHOTON_MANIPULATION_RECIPES.recipeBuilder("rutherfordium_neutronium_wafer")
+                .circuitMeta(2)
                 .inputItems(block, Silicon, 32)
                 .inputItems(ingot, Neutronium, 4)
                 .inputItems(dust, GalliumArsenide, 2)

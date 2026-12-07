@@ -1359,6 +1359,21 @@ public class VividGTAddon implements IGTAddon {
                 .EUt(GTValues.VA[GTValues.EV])
                 .duration(200)
                 .save(provider);
+
+        type.recipeBuilder("vividtech_matter_reshaping_trinium_compound")
+                .inputItems(TagPrefix.dust, GTLMaterials.CompoundTriniite, 1)
+                .outputItems(TagPrefix.dust, GTMaterials.Trinium, 1)
+                .EUt(GTValues.VA[GTValues.EV])
+                .duration(200)
+                .save(provider);
+
+        type.recipeBuilder("vividtech_matter_reshaping_iridium_trichloride_solution")
+                .inputItems(TagPrefix.dust, GTMaterials.Iridium, 2)
+                .inputFluids(GTMaterials.Chlorine.getFluid(3000))
+                .outputFluids(GTLMaterials.IridiumTrichlorideSolution.getFluid(2000))
+                .EUt(GTValues.VA[GTValues.EV])
+                .duration(200)
+                .save(provider);
     }
 
     private static void addPrimitiveMagicEnergyRecipes(Consumer<FinishedRecipe> provider) {
